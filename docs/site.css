@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Eixample";
-  src: url("fonts/Eixample.woff2?v=727607a7") format("woff2");
+  src: url("fonts/Eixample.woff2?v=78c2c50b") format("woff2");
   font-weight: 100 900;
   font-stretch: 30% 150%;
   font-display: block;
@@ -147,9 +147,11 @@ ol, ul { padding: 0; list-style: none; }
 .hero {
   position: relative;
   min-height: calc(100vh - 46px);
+  min-height: calc(100svh - 46px);
   display: grid;
   place-items: center;
   overflow: hidden;
+  overflow: clip;
   padding: 0 var(--pad);
   /* the longest name, in em, ends 8px before the labels: Cap height is 67px wide */
   --longest: 5.4;
@@ -178,6 +180,8 @@ ol, ul { padding: 0; list-style: none; }
   .hero.is-steered { animation: none; }
   .hero-name { font-weight: var(--wght); }
 }
+/* off screen the name stops breathing, it costs every frame */
+.hero.is-away { animation-play-state: paused; }
 /* Metric lines under the hero name */
 .metrics {
   position: absolute;
@@ -500,7 +504,7 @@ html { scroll-padding-top: 88px; }
   border-bottom: 1px solid var(--gray-brd-prim);
   padding: 12px 16px;
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template: 1fr auto / minmax(0, 1fr);
 }
 .pair-glyphs { display: flex; justify-content: center; align-items: baseline; align-self: center; gap: 0.25em; font-size: 52px; line-height: 1; white-space: nowrap; font-variation-settings: "wdth" 100; }
 .pair:nth-child(5n) { border-right: 0; }
@@ -517,6 +521,13 @@ html { scroll-padding-top: 88px; }
 /* Character set: TypeDump's glyph map with group titles and a width switch */
 .glyph-group-title { margin-bottom: 8px; }
 .font-detail-glyph-grid button { font-variation-settings: "wdth" var(--gw, 150); }
+/* No room for the big glyph beside the map: the picked one grows over 4 cells in its place */
+@media (max-width: 899px) {
+  .font-detail-glyph-grid button { width: 100%; height: 100%; transition: background-color 150ms, color 150ms, width 200ms var(--ease-out), height 200ms var(--ease-out), margin 200ms var(--ease-out), font-size 200ms var(--ease-out); }
+  .font-detail-glyph-grid button[data-active=true] { position: relative; z-index: 1; width: 200%; height: 200%; margin: 0 -100% -100% 0; font-size: min(15vw, 56px); background-color: var(--gray-cont-prim); color: var(--gray-surface-prim); }
+  .font-detail-glyph-grid button[data-active=true].to-left { margin-left: -100%; margin-right: 0; }
+  .font-detail-glyph-grid button[data-active=true].to-top { margin-top: -100%; margin-bottom: 0; }
+}
 /* The big glyph on its metric lines, after GT Planar: line-height is the font's
    ascender plus descender (1984 + 494 of 2048 = 1.21 em), so the baseline sits
    0.969 em from the top and every line has a fixed place */
@@ -549,7 +560,7 @@ html { scroll-padding-top: 88px; }
   background-color: var(--v2-inactive-bg);
   cursor: grab;
   user-select: none;
-  touch-action: none;
+  touch-action: pan-y;
   outline: none;
   overflow: hidden;
   --pos: calc(12px + (100% - 24px) * var(--pct, 0.5));
@@ -576,6 +587,10 @@ html { scroll-padding-top: 88px; }
   :root { --text: 16px; }
   .span-2, .span-3 { grid-column: span 6; }
   .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair { padding-inline: 12px; }
+  .pair-new { left: 12px; }
+  .pair-glyphs { font-size: 46px; }
+  .pair-name { gap: 4px; }
   .pair:nth-child(5n) { border-right: 1px solid var(--gray-brd-prim); }
   .pair:nth-last-child(-n+5) { border-bottom: 1px solid var(--gray-brd-prim); }
   .pair:nth-child(2n) { border-right: 0; }

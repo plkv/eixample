@@ -9,8 +9,8 @@ const toPt = px => `${Math.round(px * 0.75)} pt`
 const hero = document.querySelector('.hero')
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
-hero.addEventListener('pointermove', e => {
-  if (!finePointer.matches || calm.matches) return
+if (finePointer.matches) hero.addEventListener('pointermove', e => {
+  if (calm.matches) return
   hero.classList.add('is-steered')
   const r = hero.getBoundingClientRect()
   const fx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
@@ -18,7 +18,7 @@ hero.addEventListener('pointermove', e => {
   hero.style.setProperty('--wdth', (30 + 120 * fx).toFixed(1))
   hero.style.setProperty('--wght', Math.round(100 + 800 * fy))
 })
-
+new IntersectionObserver(([e]) => hero.classList.toggle('is-away', !e.isIntersecting)).observe(hero)
 
 // One segmented control: mark the pressed button, report its value.
 function segmented(selector, attr, onChange) {
@@ -106,7 +106,7 @@ function fillPairs(el, list) {
 fillPairs(document.getElementById('pairs'), PAIRS)
 
 // Character set: TypeDump's glyph map. The glyph under the pointer shows large
-// on the left; a click or focus picks it on touch and keyboard.
+// on the left. Below 900px it grows in its place on a click, a second one closes it.
 const GROUPS = [
   ['Uppercase', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],
   ['Lowercase', 'abcdefghijklmnopqrstuvwxyz'],
@@ -136,18 +136,33 @@ for (const [title, chars] of GROUPS) {
   glyphGroups.append(group)
 }
 let picked = null
+const beside = matchMedia('(min-width: 900px)')
+// the grown glyph stays inside its group: away from the right edge and the last row
+const seat = () => {
+  if (!picked) return
+  const cells = [...picked.parentNode.children], cols = getComputedStyle(picked.parentNode).gridTemplateColumns.split(' ').length
+  const i = cells.indexOf(picked), rows = Math.ceil(cells.length / cols)
+  picked.classList.toggle('to-left', i % cols === cols - 1)
+  picked.classList.toggle('to-top', rows > 1 && Math.floor(i / cols) === rows - 1)
+}
+addEventListener('resize', seat)
 const pick = b => {
   if (picked) picked.dataset.active = 'false'
   picked = b
   b.dataset.active = 'true'
+  seat()
   const ch = b.textContent
   glyphBig.textContent = ch
   glyphCode.textContent = 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')
 }
 const isGlyph = t => t.tagName === 'BUTTON' && t.parentNode.classList.contains('font-detail-glyph-grid')
-glyphGroups.addEventListener('mouseover', e => { if (isGlyph(e.target)) pick(e.target) })
-glyphGroups.addEventListener('click', e => { if (isGlyph(e.target)) pick(e.target) })
-glyphGroups.addEventListener('focusin', e => { if (isGlyph(e.target)) pick(e.target) })
+glyphGroups.addEventListener('mouseover', e => { if (beside.matches && isGlyph(e.target)) pick(e.target) })
+glyphGroups.addEventListener('click', e => {
+  if (!isGlyph(e.target)) return
+  if (beside.matches || e.target !== picked) pick(e.target)
+  else { picked.dataset.active = 'false'; picked = null }
+})
+glyphGroups.addEventListener('focusin', e => { if (beside.matches && isGlyph(e.target)) pick(e.target) })
 pick([...glyphGroups.querySelectorAll('button')].find(b => b.textContent === 'g'))
 const glyphSection = document.getElementById('glyphs')
 segmented('#glyphs', 'data-glyph-w', v => glyphSection.style.setProperty('--gw', v))
@@ -173,10 +188,11 @@ function slider(track, onSet, fmt = v => v) {
     const r = track.getBoundingClientRect()
     return min + Math.max(0, Math.min(1, (x - r.left - 12) / (r.width - 24))) * (max - min)
   }
-  let dragging = false
-  track.addEventListener('pointerdown', e => { track.setPointerCapture(e.pointerId); dragging = true; set(fromPointer(e.clientX)) })
+  let dragging = false, before
+  track.addEventListener('pointerdown', e => { track.setPointerCapture(e.pointerId); dragging = true; before = value; set(fromPointer(e.clientX)) })
   track.addEventListener('pointermove', e => { if (dragging) set(fromPointer(e.clientX)) })
   track.addEventListener('pointerup', () => { dragging = false })
+  track.addEventListener('pointercancel', () => { dragging = false; set(before) })
   track.addEventListener('dblclick', () => set(start))
   track.addEventListener('keydown', e => {
     const d = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step }[e.key]
@@ -361,7 +377,7 @@ setTimeout(reveal, 4000)
 // a late face refits the specimen, which moves everything below it; until the
 // reader scrolls, keep a section link on its section
 let readerScrolled = false
-for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, () => { readerScrolled = true }, { once: true, passive: true })
+if (location.hash) for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, () => { readerScrolled = true }, { once: true, passive: true })
 document.fonts.addEventListener('loadingdone', () => {
   if (!revealed) return
   refit()
@@ -369,8 +385,7 @@ document.fonts.addEventListener('loadingdone', () => {
 })
 
 // Keyboard focus: rings appear after Tab and go away on the next click or tap.
-addEventListener('keydown', e => { if (e.key === 'Tab') document.documentElement.dataset.keyboard = '' })
-addEventListener('pointerdown', () => delete document.documentElement.dataset.keyboard)
+addEventListener('keydown', e => { if (e.key !== 'Tab') return; document.documentElement.dataset.keyboard = ''; addEventListener('pointerdown', () => delete document.documentElement.dataset.keyboard, { once: true }) })
 
 
 // Live clocks: Barcelona time on the phone, New York in the

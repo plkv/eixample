@@ -1,0 +1,721 @@
+@font-face {
+  font-family: "Eixample";
+  src: url("fonts/Eixample.woff2?v=727607a7") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 30% 150%;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Eixample Cuts";
+  src: url("fonts/InterFlex-Cuts.woff2?v=771d3459") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 30% 150%;
+  font-display: block;
+}
+
+@property --wdth {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 100;
+}
+
+@property --gw {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 150;
+}
+
+@property --wght {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 600;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --fg: #ededeb;
+  --fg-2: rgb(237 237 235 / 0.56);
+  --fg-3: rgb(237 237 235 / 0.28);
+  --line: rgb(237 237 235 / 0.16);
+  --object: #e4e4e0;
+  --object-ink: #0b0b0b;
+  --scr: #111110;
+  --scr-ink: #e4e4e0;
+  --scr-ink-2: rgb(228 228 224 / 0.6);
+  --scr-card: rgb(228 228 224 / 0.14);
+  --scr-card-front: #2d2d2b;
+  --scr-card-2: #1f1f1e;
+  --scr-track: rgb(228 228 224 / 0.22);
+  --new: #0ac100;
+  --signal: #ff3d00;
+  --signal-ink: #140400;
+  --signal-ghost: rgb(20 4 0 / 0.18);
+  --pad: 16px; /* TypeDump's page gutter, the same in every section */
+  --print-white: #fff;
+  --text: 18px;
+  /* TypeDump tokens, dark theme; the light theme below overrides them */
+  --font-ui: "Eixample", system-ui, sans-serif;
+  --font-ui-features: normal;
+  --gray-cont-prim: #fcfcfc;
+  --gray-cont-sec: rgba(252, 252, 252, 0.64);
+  --gray-cont-tert: rgba(252, 252, 252, 0.4);
+  --gray-cont-quart: rgba(252, 252, 252, 0.24);
+  --gray-accent-prim: #fcfcfc;
+  --gray-accent-sec: #f2f2f2;
+  --gray-fill-prim: rgba(252, 252, 252, 0.04);
+  --gray-fill-sec: rgba(252, 252, 252, 0.08);
+  --gray-brd-prim: rgba(252, 252, 252, 0.08);
+  --gray-surface-prim: #141414;
+  --gray-surface-sec: #0a0a0a;
+  --v2-active-bg: var(--gray-cont-prim);
+  --v2-active-fg: var(--gray-surface-prim);
+  --v2-inactive-bg: rgba(255, 255, 255, 0.08);
+  --v2-inactive-hover-bg: rgba(255, 255, 255, 0.16);
+  --v2-inactive-fg: var(--gray-cont-prim);
+  --v2-card-bg: var(--gray-surface-prim);
+  --v2-card-border: var(--gray-brd-prim);
+  --v2-overlay-bg: rgba(41, 41, 41, 0.80);
+  --v2-overlay-btn-bg: rgba(255, 255, 255, 0.10);
+  --v2-overlay-btn-hover: rgba(255, 255, 255, 0.16);
+  --v2-overlay-border: rgba(255, 255, 255, 0.08);
+  --radius-component: 14px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Light theme follows the system, as TypeDump does. Objects and their screens
+   become light grey casts on the white page, with white cards and buttons. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --fg: #0a0a0a;
+    --fg-2: rgba(10, 10, 10, 0.56);
+    --fg-3: rgba(10, 10, 10, 0.28);
+    --line: rgba(10, 10, 10, 0.16);
+    --object: #f6f6f4;
+    --object-ink: #0a0a0a;
+    --scr: #f6f6f4;
+    --scr-ink: #0a0a0a;
+    --scr-ink-2: rgba(10, 10, 10, 0.6);
+    --scr-card: #ffffff;
+    --scr-card-front: #ffffff;
+    --scr-card-2: #fbfbfa;
+    --scr-track: rgba(10, 10, 10, 0.15);
+    --new: #008a1f;
+    --gray-cont-prim: #0a0a0a;
+    --gray-cont-sec: rgba(10, 10, 10, 0.64);
+    --gray-cont-tert: rgba(10, 10, 10, 0.4);
+    --gray-cont-quart: rgba(10, 10, 10, 0.24);
+    --gray-accent-prim: #0a0a0a;
+    --gray-accent-sec: #1f1f1f;
+    --gray-fill-prim: rgba(26, 26, 26, 0.04);
+    --gray-fill-sec: rgba(26, 26, 26, 0.08);
+    --gray-brd-prim: rgba(26, 26, 26, 0.08);
+    --gray-surface-prim: #f4f4f5;
+    --gray-surface-sec: #ffffff;
+    --v2-inactive-bg: rgba(0, 0, 0, 0.06);
+    --v2-inactive-hover-bg: rgba(0, 0, 0, 0.12);
+    --v2-overlay-bg: rgba(252, 252, 252, 0.88);
+    --v2-overlay-btn-bg: rgba(0, 0, 0, 0.06);
+    --v2-overlay-btn-hover: rgba(0, 0, 0, 0.07);
+    --v2-overlay-border: rgba(0, 0, 0, 0.06);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-anchor: none; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  /* opsz follows the size, so big type gets the Display drawing */
+  font-optical-sizing: auto;
+  font-size: var(--text);
+  line-height: 1.4;
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+h1, h2, p, ol, ul, figure { margin: 0; }
+/* anchors land below the sticky navigation */
+section { scroll-margin-top: 96px; }
+ol, ul { padding: 0; list-style: none; }
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 46px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 0 var(--pad);
+  /* the longest name, in em, ends 8px before the labels: Cap height is 67px wide */
+  --longest: 5.4;
+  --em: clamp(64px, min(15vw, (100vw - 2 * (var(--pad) + 75px)) / var(--longest)), 240px);
+  animation: breathe 3.6s var(--ease-in-out) infinite alternate;
+}
+.hero-name {
+  position: relative;
+  z-index: 1;
+  font-size: var(--em);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-variation-settings: "wdth" var(--wdth);
+}
+@keyframes breathe {
+  0%, 12% { --wdth: 30; }
+  88%, 100% { --wdth: 150; }
+}
+/* with a mouse it breathes until the cursor first moves over the hero, then
+   the cursor drives the axes: x sets width, y sets weight. The transition
+   picks up from wherever the breathing stopped. */
+@media (hover: hover) and (pointer: fine) {
+  .hero { --longest: 5.88; transition: --wdth 500ms var(--ease-out), --wght 500ms var(--ease-out); }
+  .hero.is-steered { animation: none; }
+  .hero-name { font-weight: var(--wght); }
+}
+/* Metric lines under the hero name */
+.metrics {
+  position: absolute;
+  inset: 0;
+  /* Metric lines sit on the name: 1em = 2048 units, line box centred */
+  /* ascender 1984 and descender 494 put the baseline 0.364 em below the middle */
+  --base: calc(50% + var(--em) * 0.364);
+}
+.metric {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--gray-brd-prim);
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--fg-3);
+  font-variation-settings: "wdth" 100;
+}
+.metric i { font-style: normal; padding-top: 4px; }
+/* the value sits under its line on the right, plain like the name on the left */
+.metric b { font-weight: 500; padding-top: 4px; color: var(--fg-2); font-feature-settings: "tnum"; }
+/* on a phone the name fills the screen at every width: tall when narrow, low when wide.
+   The divisor is its length in em, a little over the measured one at every width and weight */
+@media (max-width: 640px) {
+  .hero { --em: calc((100vw - 2 * var(--pad)) / (0.715 + 0.0292 * var(--wdth) + 0.0012 * var(--wght))); }
+  /* the name spans the screen, so the labels would sit under it: only the lines stay */
+  .metric i, .metric b { visibility: hidden; }
+}
+.metric-asc { top: calc(var(--base) - var(--em) * 0.969); }
+.metric-cap { top: calc(var(--base) - var(--em) * 0.7275); }
+.metric-x { top: calc(var(--base) - var(--em) * 0.546); }
+.metric-base { top: var(--base); }
+.metric-desc { top: calc(var(--base) + var(--em) * 0.241); }
+
+/* Navigation after Open Foundry: three pills on one line, each held to its edge */
+.if-bar {
+  position: fixed;
+  top: 16px;
+  left: var(--pad);
+  right: var(--pad);
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  pointer-events: none;
+}
+.if-pill { pointer-events: auto; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 20px; }
+.if-brand { justify-self: start; }
+.if-tabs { justify-self: center; }
+.if-get { justify-self: end; }
+.if-brand a, .if-tabs a {
+  height: 40px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-component);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--gray-cont-prim);
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+/* the section on screen is marked, as Open Foundry marks the page you are on */
+.if-tabs a[aria-current] { background-color: var(--v2-overlay-btn-bg); }
+@media (hover: hover) and (pointer: fine) {
+  .if-tabs a:hover, .if-brand a:hover { background-color: var(--v2-overlay-btn-hover); }
+}
+.if-get a { display: flex; align-items: center; height: 40px; text-decoration: none; white-space: nowrap; }
+.if-menu { display: none; }
+
+/* on a phone: one pill with the name and the menu, the sections in a sheet */
+@media (max-width: 760px) {
+  .if-bar { display: flex; }
+  .if-tabs, .if-get { display: none; }
+  .if-brand { flex: 1; justify-content: space-between; }
+  .if-menu {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border: 0; border-radius: var(--radius-component);
+    background: transparent; color: var(--gray-cont-prim); cursor: pointer;
+  }
+}
+.if-scrim {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0; visibility: hidden;
+  transition: opacity 200ms var(--ease-out), visibility 0s linear 200ms;
+}
+.if-sheet {
+  position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 61;
+  padding: 8px 8px 16px;
+  border-radius: 24px;
+  translate: 0 calc(100% + 16px);
+  visibility: hidden;
+  transition: translate 300ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 300ms;
+}
+html[data-menu] .if-scrim { opacity: 1; visibility: visible; transition: opacity 200ms var(--ease-out); }
+html[data-menu] .if-sheet { translate: 0 0; visibility: visible; transition: translate 300ms cubic-bezier(0.32, 0.72, 0, 1); }
+.if-sheet-list { display: flex; flex-direction: column; }
+.if-sheet-list a {
+  display: flex; align-items: center;
+  height: 52px; padding: 0 12px; border-radius: 14px;
+  font-size: 17px; font-weight: 500; color: var(--gray-cont-prim); text-decoration: none;
+}
+.if-sheet-list a[aria-current] { background-color: var(--v2-overlay-btn-bg); }
+.if-sheet-get { display: flex; align-items: center; justify-content: center; margin: 16px 8px 0; height: 48px; text-decoration: none; }
+.if-sheet-note { margin: 12px 8px 0; font-size: 13px; color: var(--fg-3); }
+@media (prefers-reduced-motion: reduce) {
+  .if-sheet, html[data-menu] .if-sheet { translate: 0 0; transition: opacity 200ms ease, visibility 0s linear 200ms; opacity: 0; }
+  html[data-menu] .if-sheet { opacity: 1; transition: opacity 200ms ease; }
+}
+html { scroll-padding-top: 88px; }
+
+/* Sections set on the page, TypeDump's 16px gutters */
+.if-section { padding: 0 16px; }
+.specimen-groups + .font-detail-flat { margin-top: 72px; }
+
+/* Specimen: GT Planar's grid of set examples. Each cell has a hairline on top,
+   the style on the left and the size on the right, the setting below. */
+/* Each logical group on its own ground, full width, as GT Standard colours its
+   sections; inside, GT Planar's grid of cells. */
+.specimen-groups { margin-top: 0; }
+.spec-group {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 16px;
+  padding: 40px 16px 24px;
+  background: var(--g-bg);
+  color: var(--g-ink);
+  --gray-cont-prim: var(--g-ink);
+  --gray-cont-tert: var(--g-ink-2);
+  --gray-brd-prim: var(--g-line);
+}
+.g-narrow { --g-bg: #ffca08; --g-ink: #0a0a0a; }
+.g-wide { --g-bg: #40a0ff; --g-ink: #0a0a0a; }
+.g-r { --g-bg: #ffade8; --g-ink: #0a0a0a; }
+.g-bends { --g-bg: var(--signal); --g-ink: var(--signal-ink); }
+.g-arches { --g-bg: #b7e4ff; --g-ink: #0a0a0a; }
+.g-bowls { --g-bg: #35208f; --g-ink: #f3efff; }
+.g-ask { --g-bg: #f2f3e8; --g-ink: #0a0a0a; }
+.g-cuts { --g-bg: #0b6e49; --g-ink: #f2f3e8; }
+/* on a coloured ground captions take the solid ink; lines are a solid blend of ink and ground, quiet but never muddy */
+.spec-group { --g-ink-2: var(--g-ink); --g-line: color-mix(in srgb, var(--g-ink) 22%, var(--g-bg)); }
+.g-bends .ex.ex-bends { color: var(--g-ink); }
+.spec-cell { margin: 0; border-top: 1px solid var(--gray-brd-prim); padding: 8px 0 24px; min-width: 0; }
+.spec-cell figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 500; line-height: 20px; color: var(--gray-cont-tert); }
+.span-6 { grid-column: span 6; }
+.spec-title + .spec-cell { border-top: 0; padding-top: 0; }
+.span-3 { grid-column: span 3; }
+.span-2 { grid-column: span 2; }
+.ex { margin: 8px 0 0; color: var(--gray-cont-prim); }
+/* fitted settings: one line each (or the lines given), sized by site.js */
+.ex[data-fit] { white-space: nowrap; line-height: 1.12; letter-spacing: -0.01em; }
+.ex[data-fit] .fit { display: inline-block; }
+.ex-board { font-weight: 100; font-variation-settings: "wdth" 30; }
+.ex.ex-board[data-fit], .ex.ex-stack[data-fit] { line-height: 1; }
+/* room under the last line for descenders before the next cell's line */
+.ex.ex-board[data-fit], .ex.ex-stack[data-fit] { padding-bottom: 0.2em; }
+.ex-body { font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.ex-c62 { font-variation-settings: "wdth" 62.5; font-weight: 400; }
+.ex-c75 { font-variation-settings: "wdth" 75; font-weight: 500; }
+.ex-c125 { font-variation-settings: "wdth" 125; font-weight: 700; }
+/* each alternate group alone: Bends is ss09 only, without the alternate R */
+.ex.ex-bends { font-feature-settings: "ss09"; color: var(--signal); }
+.ex-arches { font-feature-settings: "ss11"; }
+.ex-bowls { font-feature-settings: "ss12"; }
+.ex-k700 { font-weight: 700; }
+.ex-mid { font-size: 48px; line-height: 1.1; letter-spacing: -0.015em; }
+.ex-text { font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; }
+.ex-c75r { font-variation-settings: "wdth" 75; font-weight: 400; }
+.ex-c112 { font-variation-settings: "wdth" 112.5; font-weight: 400; }
+.ex-c125r { font-variation-settings: "wdth" 125; font-weight: 400; }
+.ex-k300 { font-weight: 300; }
+.ex-k500 { font-weight: 500; }
+.ex-k600 { font-weight: 600; }
+.ex-k800 { font-weight: 800; }
+.ex-k900 { font-weight: 900; }
+.ex-w75 { font-variation-settings: "wdth" 75; }
+.ex-w125 { font-variation-settings: "wdth" 125; }
+.ex-word { font-weight: 700; font-variation-settings: "wdth" 75; }
+.ex-w30 { font-variation-settings: "wdth" 30; }
+.ex-w62 { font-variation-settings: "wdth" 62.5; }
+.ex-w100 { font-variation-settings: "wdth" 100; }
+.ex-w150 { font-variation-settings: "wdth" 150; }
+.ex-r { font-feature-settings: "cv15"; }
+/* Cuts live in a separate ss10 build until they join the main file */
+.ex-cut { font-family: "Eixample Cuts", "Eixample", sans-serif; }
+.ex-cut { font-feature-settings: "ss10"; }
+
+/* Objects */
+/* Objects stand in one row on a shared floor and fill it, each at its real
+   relative height: flex-grow = viewBox width / height x real height.
+   Each viewBox is cropped to the object's optical edge, like a glyph's side
+   bearings, so equal gaps look equal: round shapes and sleeves overhang. */
+.objects {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(12px, 2.4vw, 40px);
+  margin-top: 72px;
+}
+.object { display: flex; flex-direction: column; gap: 12px; min-width: 0; flex: var(--grow) 1 0; }
+.object svg { display: block; width: 100%; height: auto; overflow: visible; }
+.o-phone { --grow: 0.477; } /* 438 x 902, 147 mm */
+.o-tube { --grow: 0.306; }   /* 242 x 720, 160 mm with the cap */
+.o-badge { --grow: 0.564; }  /* 240 x 440, a 10 x 14 cm badge on its lanyard */
+.o-watch { --grow: 0.507; }  /* 260 x 282, 7 cm */
+.objects-2 { margin-top: 56px; }
+.o-books { --grow: 0.72; }   /* 316 x 420 */
+.o-shirt { --grow: 0.693; }   /* 320 x 340 */
+.o-receipt { --grow: 0.54; }  /* 220 x 460 */
+/* Optical kerning between objects: margins measured so the mean empty area
+   between neighbours (not their nearest points) is equal across a row */
+@media (min-width: 641px) {
+  .o-watch { margin-left: 2.47%; }
+  .o-shirt { margin-left: -2.31%; }
+  .o-tube { margin-left: -0.31%; }
+  .o-receipt { margin-left: 0.29%; }
+}
+.object figcaption { font-size: 15px; color: var(--fg-2); font-variation-settings: "wdth" 100; }
+
+.obj { fill: var(--object); }
+/* parts of an object share its colour and read by their shape */
+.obj-shade { fill: var(--object); }
+.obj-line { fill: none; stroke: var(--object-ink); stroke-width: 2; }
+/* a screen inside an object: the page's ink, with the object's light as text */
+.scr { fill: var(--scr); }
+.obj-island { fill: #000; }
+.scr-card { fill: var(--scr-card); }
+.scr-card-front { fill: var(--scr-card-front); }
+.scr-card-2 { fill: var(--scr-card-2); }
+.scr-chip { fill: var(--scr-ink); }
+.chip-ink { fill: var(--scr); }
+.chip-ink .chip-window { fill: var(--scr-ink); }
+.tick { stroke: var(--object-ink); stroke-width: 1.2; }
+.tick-5 { stroke: var(--object-ink); stroke-width: 2.4; }
+.t.on-scr { fill: var(--scr-ink); }
+.t.on-scr-2 { fill: var(--scr-ink-2); }
+.on-scr-fill { fill: var(--scr-ink); }
+.on-scr-line { fill: none; stroke: var(--scr-ink); stroke-width: 2; }
+.ring-track circle { fill: none; stroke: var(--scr-track); stroke-width: 4; }
+.ring-fill { fill: none; stroke: var(--scr-ink); stroke-width: 5; stroke-linecap: round; }
+.grille circle { fill: var(--bg); } /* speaker holes show the page through */
+.on-scr-line-thin { fill: none; stroke: var(--scr-ink); stroke-width: 1; opacity: 0.6; }
+.ring-track-1 { fill: none; stroke: var(--scr-track); stroke-width: 5; stroke-linecap: round; }
+.clock { font-size: 421px; letter-spacing: -0.025em; font-variation-settings: "wdth" 30; }
+.rule { stroke: var(--object-ink); stroke-width: 2; }
+.rule-thin { stroke: var(--object-ink); stroke-width: 1; }
+.ridge { stroke: var(--bg); stroke-width: 1.5; } /* the crimp shows the page through, like the speaker holes */
+.bars { fill: var(--object-ink); }
+/* reversed print on a solid ink band, the page colour shows through the letters */
+.band { fill: var(--object-ink); }
+.hole { fill: var(--bg); }
+.t.on-band { fill: var(--object); }
+.dash { stroke: var(--object-ink); stroke-opacity: 0.35; stroke-width: 1; stroke-dasharray: 3 3; }
+
+/* SVG text in Eixample */
+.t { font-family: "Eixample", sans-serif; fill: var(--object-ink); }
+.t-100 { font-variation-settings: "wdth" 100; }
+.t-30 { font-variation-settings: "wdth" 30; }
+.t-62 { font-variation-settings: "wdth" 62.5; }
+.t-75 { font-variation-settings: "wdth" 75; }
+.t-125 { font-variation-settings: "wdth" 125; }
+.t-150 { font-variation-settings: "wdth" 150; }
+.w-100 { font-weight: 100; }
+.w-400 { font-weight: 400; }
+.w-500 { font-weight: 500; }
+.w-600 { font-weight: 600; }
+.w-700 { font-weight: 700; }
+.w-800 { font-weight: 800; }
+.w-900 { font-weight: 900; }
+.s-11 { font-size: 11px; }
+.s-12 { font-size: 12px; }
+.s-13 { font-size: 13px; }
+.s-15 { font-size: 15px; }
+.s-16 { font-size: 16px; }
+.s-18 { font-size: 18px; }
+.s-17 { font-size: 17px; }
+.s-20 { font-size: 20px; }
+.s-22 { font-size: 22px; }
+.s-24 { font-size: 24px; }
+.s-26 { font-size: 26px; }
+.s-30 { font-size: 30px; }
+.s-46 { font-size: 46px; }
+.s-54 { font-size: 54px; }
+.s-56 { font-size: 56px; }
+.s-170 { font-size: 170px; }
+.tnum { font-variant-numeric: tabular-nums; }
+/* every object and every book wears its own alternates, so the rows show the sets at work */
+.o-phone { font-feature-settings: "ss11", "ss01"; }
+.o-watch { font-feature-settings: "ss01"; }
+.o-shirt { font-feature-settings: "ss12", "cv01"; }
+.o-tube, .a-bowls { font-feature-settings: "ss12"; }
+.o-badge, .a-leg { font-feature-settings: "cv15"; }
+.o-receipt, .a-bends { font-feature-settings: "ss09"; }
+.a-arches { font-feature-settings: "ss11"; }
+.a-double { font-feature-settings: "cv11"; }
+.a-cuts .t { font-family: "Eixample Cuts", "Eixample", sans-serif; font-feature-settings: "ss10"; }
+
+/* Alternates: one grid for every set. Each cell holds the default glyph,
+   dimmed, beside the alternate, on one baseline at one size; the name and the
+   tag sit under them on one line. */
+.pairs {
+  display: grid;
+  /* 5 columns divide the 35 alternates into 7 full rows; a phone takes 2 */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* one outer frame with TypeDump's radius; inside, lines only between cells */
+  border: 1px solid var(--gray-brd-prim);
+  border-radius: var(--radius-component);
+  overflow: hidden;
+  --pair-dim: var(--gray-cont-quart);
+  --pair-ink: var(--gray-cont-prim);
+  --pair-label: var(--gray-cont-tert);
+}
+.pair {
+  margin: 0;
+  height: 180px;
+  border-right: 1px solid var(--gray-brd-prim);
+  border-bottom: 1px solid var(--gray-brd-prim);
+  padding: 12px 16px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.pair-glyphs { display: flex; justify-content: center; align-items: baseline; align-self: center; gap: 0.25em; font-size: 52px; line-height: 1; white-space: nowrap; font-variation-settings: "wdth" 100; }
+.pair:nth-child(5n) { border-right: 0; }
+.pair:nth-last-child(-n+5) { border-bottom: 0; }
+.pair-from { color: var(--pair-dim); }
+.pair-to { color: var(--pair-ink); }
+.pair-name { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 500; line-height: 20px; color: var(--pair-label); white-space: nowrap; }
+.pair-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pair-name b { flex-shrink: 0; }
+/* alternates Inter does not have: a green New mark, the way new screens are marked */
+.pair { position: relative; }
+.pair-new { position: absolute; top: 12px; left: 16px; font-size: 13px; font-style: normal; font-weight: 600; line-height: 20px; color: var(--new); }
+
+/* Character set: TypeDump's glyph map with group titles and a width switch */
+.glyph-group-title { margin-bottom: 8px; }
+.font-detail-glyph-grid button { font-variation-settings: "wdth" var(--gw, 150); }
+/* The big glyph on its metric lines, after GT Planar: line-height is the font's
+   ascender plus descender (1984 + 494 of 2048 = 1.21 em), so the baseline sits
+   0.969 em from the top and every line has a fixed place */
+.glyph-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.glyph-stage { position: relative; width: 100%; font-size: clamp(160px, calc((50vw - 48px) * 0.5), 300px); height: 1.21em; }
+.glyph-stage .font-detail-glyph-big { font-size: 1em; line-height: 1.21; text-align: center; font-variation-settings: "wdth" var(--gw, 150); }
+.gl { position: absolute; left: 0; right: 0; border-top: 1px solid var(--gray-brd-prim); }
+.gl-asc { top: 0; }
+.gl-cap { top: calc(0.969em - 0.7275em); }
+.gl-x { top: calc(0.969em - 0.546em); }
+.gl-base { top: 0.969em; }
+.gl-desc { top: 1.21em; }
+
+/* glyph groups: a hairline over each, the name under it */
+.font-detail-glyph-groups > div + div { border-top: 1px solid var(--gray-brd-prim); padding-top: 12px; }
+
+/* the focus ring is for the keyboard; a click does not leave one behind */
+.v2-button:focus:not(:focus-visible) { outline: none; }
+.v2-button:focus-visible { outline: 2px solid var(--gray-cont-sec); outline-offset: 2px; }
+
+/* TypeDump slider (components/ui/slider.tsx): 20px track, fill to the thumb's
+   centre, 24x20 thumb with an inset light core */
+.td-slider { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.td-slider-header { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--gray-cont-tert); }
+.td-slider-header b { font-weight: 500; font-feature-settings: "tnum"; }
+.td-track {
+  position: relative;
+  height: 20px;
+  border-radius: 10px;
+  background-color: var(--v2-inactive-bg);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+  overflow: hidden;
+  --pos: calc(12px + (100% - 24px) * var(--pct, 0.5));
+}
+.td-track:focus-visible { box-shadow: 0 0 0 2px var(--gray-cont-sec); }
+.td-fill { position: absolute; left: 0; top: 0; height: 100%; width: var(--pos); background-color: var(--gray-cont-prim); border-radius: 10px 0 0 10px; pointer-events: none; }
+.td-thumb { position: absolute; left: var(--pos); top: 50%; width: 24px; height: 20px; transform: translate(-50%, -50%); background-color: var(--gray-cont-prim); border-radius: 10px; pointer-events: none; }
+.td-thumb::after { content: ""; position: absolute; inset: 2px; background-color: var(--gray-surface-prim); border-radius: 8px; }
+
+/* Tester: one TypeDump card */
+.spec-wrap { padding: 0 16px; }
+.spec-card { overflow: hidden; }
+.spec-bar { padding: 12px 16px; border-bottom: 1px solid var(--gray-brd-prim); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tester-text { padding: 24px 16px 32px; color: var(--gray-cont-prim); outline: none; overflow-wrap: anywhere; line-height: 1.05; }
+
+.if-footer { font-size: 13px; font-weight: 500; color: var(--gray-cont-tert); }
+
+/* Tablet */
+@media (max-width: 1000px) {
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  :root { --text: 16px; }
+  .span-2, .span-3 { grid-column: span 6; }
+  .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair:nth-child(5n) { border-right: 1px solid var(--gray-brd-prim); }
+  .pair:nth-last-child(-n+5) { border-bottom: 1px solid var(--gray-brd-prim); }
+  .pair:nth-child(2n) { border-right: 0; }
+  .pair:nth-last-child(-n+2) { border-bottom: 0; }
+  /* pairs per line, each pair filling the line at one scale */
+  .objects { flex-wrap: wrap; justify-content: center; row-gap: 32px; --gap: clamp(12px, 2.4vw, 40px); }
+  .object { flex: 0 0 calc((100% - var(--gap)) * var(--grow) / var(--row)); }
+  .o-phone, .o-watch { --row: 1; }
+  .o-shirt, .o-tube { --row: 1; }
+  .o-books, .o-badge { --row: 1.3; }
+  .o-receipt { --row: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content, .faq-item summary svg { transition: none; }
+  .hero { animation: none; transition: none; --wdth: 150; }
+  .hero-name { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+.ink-2 { fill-opacity: 0.6; }
+
+/* Small section titles: they name each group for readers and search */
+.spec-title { grid-column: 1 / -1; margin: 0 0 24px; max-width: 18em; font-size: clamp(28px, 3.2vw, 40px); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; color: var(--gray-cont-prim); text-wrap: balance; }
+
+/* Questions: the title on the left half, accordions from the centre line,
+   as TypeDump's about block */
+.faq-wrap { padding: 0 16px; }
+.faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 32px; }
+@media (min-width: 900px) { .faq { grid-template-columns: calc(50vw - 48px) minmax(0, 1fr); } }
+.faq-title { grid-column: auto; }
+/* the downloads: a row for each file, its weight drawn under it */
+.file-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.file-list { margin: 0 0 48px; padding: 0; list-style: none; }
+.file-list li { display: grid; grid-template-columns: 11em minmax(0, 1fr) auto; gap: 0 16px; padding-top: 14px; font-size: 16px; line-height: 22px; }
+.file-name, .file-size { color: var(--gray-cont-prim); }
+.file-size { font-variant-numeric: tabular-nums; }
+.file-use { color: var(--gray-cont-sec); }
+.file-bar { grid-column: 1 / -1; width: 100%; margin-top: 12px; fill: var(--gray-cont-prim); }
+/* the chats: 3 names of one size and one length */
+.ask-cell { min-width: 0; border-top: 1px solid var(--gray-brd-prim); padding: 16px 0 24px; color: var(--g-ink); text-decoration: none; transition: color 150ms ease; }
+.ask-with { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 600; line-height: 24px; }
+.ask-cell .ex { display: block; color: inherit; }
+.ask-cell:focus-visible { outline: 2px solid var(--g-ink); outline-offset: 4px; }
+@media (hover: hover) { .ask-cell:hover { color: var(--signal); } }
+.missing { display: grid; place-content: center; justify-items: center; gap: 24px; min-height: 100vh; }
+@media (max-width: 600px) { .file-list li { grid-template-columns: minmax(0, 1fr) auto; } .file-use { grid-area: 2 / 1; } }
+.faq-item { interpolate-size: allow-keywords; }
+.faq-item + .faq-item { border-top: 1px solid var(--gray-brd-prim); }
+.faq-item:first-child summary { padding-top: 6px; }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; list-style: none; cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary svg { flex-shrink: 0; color: var(--gray-cont-tert); transition: transform 200ms var(--ease-out); }
+.faq-item[open] summary svg { transform: rotate(180deg); }
+.faq-item::details-content { block-size: 0; overflow: hidden; transition: block-size 250ms var(--ease-out), content-visibility 250ms allow-discrete; }
+.faq-item[open]::details-content { block-size: auto; }
+.faq-q { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; color: var(--gray-cont-prim); }
+.faq-a { margin: 0 0 20px; max-width: 40em; font-size: 16px; line-height: 1.5; color: var(--gray-cont-sec); }
+
+/* Until the font is in and site.js has fitted the specimen, the page stays
+   hidden, so it appears once in its final layout instead of jumping */
+html.is-loading .font-detail-page { visibility: hidden; opacity: 0; }
+
+/* Motion, after Emil Kowalski's rules: transform, opacity and clip-path only,
+   strong ease-out curves, every entrance played once */
+.font-detail-page { transition: opacity 300ms var(--ease-out); }
+.hero-name { scale: 1; transition: scale 500ms var(--ease-out); }
+html.is-loading .hero-name { scale: 0.97; }
+
+/* specimen settings: each line comes out of a soft blur in its place,
+   lines 90 ms apart, cells that arrive together 60 ms apart (--d, --i by site.js) */
+.ex[data-fit] .line { display: block; }
+.ex[data-fit] .line:nth-child(2) { --i: 1; }
+.ex[data-fit] .line:nth-child(3) { --i: 2; }
+html.has-reveal .ex[data-fit] .line {
+  opacity: 0; filter: blur(6px);
+  transition: opacity 700ms var(--ease-out), filter 700ms var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 90ms);
+}
+html.has-reveal .ex[data-fit][data-visible] .line { opacity: 1; filter: blur(0); }
+
+/* objects appear one after another */
+html.has-reveal .objects .object { opacity: 0; filter: blur(6px); transition: opacity 600ms var(--ease-out), filter 600ms var(--ease-out); }
+html.has-reveal .objects[data-visible] .object { opacity: 1; filter: blur(0); }
+.objects .object:nth-child(2) { transition-delay: 70ms; }
+.objects .object:nth-child(3) { transition-delay: 130ms; }
+.objects .object:nth-child(4) { transition-delay: 180ms; }
+
+/* buttons answer a press; named properties instead of TypeDump's transition: all */
+.v2-button { transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out); }
+.v2-button:active { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-loading .hero-name { scale: 1; }
+  html.has-reveal .ex[data-fit] .line { filter: none; }
+  html.has-reveal .objects .object { filter: none; }
+  .v2-button:active { transform: none; }
+}
+
+/* Focus rings only for keyboard navigation: site.js sets data-keyboard on Tab
+   and clears it on the next pointer press, whatever the browser guesses */
+html:not([data-keyboard]) :focus { outline: none; }
+html:not([data-keyboard]) .td-track:focus-visible { box-shadow: none; }
+html[data-keyboard] :focus-visible { outline: 2px solid var(--gray-cont-sec); outline-offset: 2px; }
+
+/* Small pleasures */
+
+/* the stopwatch answers a click */
+.o-watch { cursor: pointer; }
+.tick, .tick-5 { transition: stroke-opacity 300ms var(--ease-out); }
+.is-ahead { stroke-opacity: 0.22; }
+
+/* the character set flows between widths instead of jumping */
+.font-detail-glyph-big { transition: --gw 450ms var(--ease-in-out); }
+.font-detail-glyph-grid button { transition: background-color 0.15s, --gw 450ms var(--ease-in-out); }
+
+/* the wide board stretches from 100 to 150 as it scrolls through the screen */
+@supports (animation-timeline: view()) {
+  #wide .ex-stack { animation: stretch linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+}
+@keyframes stretch { from { font-variation-settings: "wdth" 100; } to { font-variation-settings: "wdth" 150; } }
+
+/* the shirt shows Lamine Yamal's earlier number under the pointer */
+.shirt-now, .shirt-then { transition: opacity 200ms ease; }
+.shirt-then { opacity: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  /* every alternate group turns off under the pointer, so the plain Inter letters show */
+  .ex.ex-bends:hover, .ex.ex-r:hover, .ex.ex-arches:hover, .ex.ex-bowls:hover, .ex.ex-cut:hover { font-feature-settings: normal; }
+  .o-shirt:hover .shirt-now { opacity: 0; }
+  .o-shirt:hover .shirt-then { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wide .ex-stack { animation: none; }
+  .font-detail-glyph-big, .font-detail-glyph-grid button { transition: none; }
+}
+
+/* the tube's small print sits tighter, as on a printed label */
+.o-tube .t { letter-spacing: -0.02em; }
+
+/* white print on an object, white in both themes */
+.knock { fill: var(--print-white); }

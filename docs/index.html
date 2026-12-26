@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eixample, a free SF Pro alternative with condensed and expanded Inter</title>
+<meta name="description" content="Free variable font based on Inter, with condensed, compressed and expanded widths like SF Pro. For websites, apps and print in Latin, Cyrillic and Greek.">
+<meta property="og:title" content="Eixample, a free SF Pro alternative with condensed and expanded Inter">
+<meta property="og:description" content="Free variable font based on Inter, with condensed, compressed and expanded widths like SF Pro. For websites, apps and print in Latin, Cyrillic and Greek.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eixample.typedump.com/">
+<meta property="og:image" content="https://eixample.typedump.com/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="The word Eixample as 8 letters in 8 city blocks with cut corners">
+<link rel="canonical" href="https://eixample.typedump.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=d841aad7">
+<link rel="alternate" type="text/markdown" href="index.md">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Eixample for language models">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "genre": "Typeface", "name": "Eixample", "url": "https://eixample.typedump.com/", "image": "https://eixample.typedump.com/og.png", "sameAs": "https://github.com/plkv/eixample", "keywords": "SF Pro alternative, San Francisco font alternative, condensed Inter, expanded Inter, variable width font", "version": "1.062", "description": "Eixample adds a width axis to Inter, from UltraCompressed 30 to UltraExpanded 150, with weights 100 to 900, optical sizes and 41 alternates. Free under the SIL Open Font License.", "author": {"@type": "Person", "name": "Stas Polyakov"}, "isBasedOn": {"@type": "CreativeWork", "name": "Inter", "author": {"@type": "Person", "name": "Rasmus Andersson"}}, "license": "https://openfontlicense.org", "inLanguage": ["Latin", "Cyrillic", "Greek"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Eixample free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eixample is released under the SIL Open Font License 1.1, so you can use it in commercial work, embed it in apps and websites, and change it. The font files cannot be sold on their own, and changed versions stay under the same license with a name of their own."}}, {"@type": "Question", "name": "Can I use Eixample instead of SF Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apple licenses SF Pro, also known as San Francisco, for mock-ups of apps on its own platforms, and that license leaves out websites and embedding. Eixample is a free alternative for websites, apps on any system, print and commercial work."}}, {"@type": "Question", "name": "Do the widths match SF Pro?", "acceptedAnswer": {"@type": "Answer", "text": "The scale is the same, from 30 to 150. SF Pro Compressed is 47, Condensed is 60 and Expanded is 132, so set the same number in Eixample. The letters follow Inter, so text comes out a little wider than in San Francisco."}}, {"@type": "Question", "name": "How is Eixample different from Inter?", "acceptedAnswer": {"@type": "Answer", "text": "Inter comes in one width, and Inter Tight only changes the spacing. Eixample keeps the drawing and adds a width axis from 30 to 150, so you get a condensed, a compressed and an expanded Inter in one file. It also adds 5 sets of alternates: the alternate R, Bends, Arches, Bowls and Cuts."}}, {"@type": "Question", "name": "Which widths does Eixample have?", "acceptedAnswer": {"@type": "Answer", "text": "Any width from 30 to 150. The named styles are UltraCompressed 30, Compressed 62.5, Condensed 75, SemiCondensed 87.5, Normal 100, SemiExpanded 112.5, Expanded 125, ExtraExpanded 133 and UltraExpanded 150, each in 9 weights from Thin to Black."}}, {"@type": "Question", "name": "Which languages does Eixample support?", "acceptedAnswer": {"@type": "Answer", "text": "Latin, Cyrillic and Greek, 3258 glyphs in total, with figures, fractions, arrows and the punctuation of each script."}}, {"@type": "Question", "name": "How do I turn on Bends, Arches, Bowls or the alternate R?", "acceptedAnswer": {"@type": "Answer", "text": "Bends is stylistic set ss09, Arches is ss11, Bowls is ss12, and the alternate R is character variant cv15. Bowls already includes Arches. In CSS write font-feature-settings: \"ss09\" or \"cv15\". Design apps show them in their OpenType panel."}}, {"@type": "Question", "name": "Who made Eixample?", "acceptedAnswer": {"@type": "Answer", "text": "Stas Polyakov drew the width axis and the alternates on top of Inter by Rasmus Andersson."}}]}</script>
+<link rel="preload" href="fonts/Eixample.woff2?v=727607a7" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="typedump.css?v=8e8e65ae">
+<link rel="stylesheet" href="site.css?v=8ac674e6">
+</head>
+<body>
+<div class="font-detail-page">
+
+<!-- Navigation after Open Foundry: the name on the left, the sections in the middle,
+     the download on the right; on a phone the name and a menu that opens a sheet -->
+<header class="if-bar">
+  <div class="if-pill if-brand v2-overlay">
+    <a href="#top">Eixample</a>
+    <button class="if-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ifSheet"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5h12M4 12.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav class="if-pill if-tabs v2-overlay" aria-label="Sections">
+    <a href="#specimen">Specimen</a>
+    <a href="#tester">Tester</a>
+    <a href="#glyphs">Glyphs</a>
+  </nav>
+  <div class="if-pill if-get v2-overlay"><a class="v2-button v2-button-active" href="https://github.com/plkv/eixample/releases/download/v1.062/Eixample-1.062.zip" download>Download</a></div>
+</header>
+<div class="if-scrim" data-close></div>
+<div class="if-sheet v2-overlay" id="ifSheet" role="dialog" aria-modal="true" aria-label="Sections">
+  <nav class="if-sheet-list" aria-label="Sections">
+    <a href="#specimen">Specimen</a>
+    <a href="#tester">Tester</a>
+    <a href="#glyphs">Glyphs</a>
+  </nav>
+  <a class="v2-button v2-button-active if-sheet-get" href="https://github.com/plkv/eixample/releases/download/v1.062/Eixample-1.062.zip" download>Download</a>
+  <p class="if-sheet-note">Eixample 1.062, SIL Open Font License</p>
+</div>
+
+<!-- Hero: the name on its metric lines, steered by the cursor -->
+<header class="hero" id="top">
+  <div class="metrics" aria-hidden="true">
+    <span class="metric metric-asc"><i>Ascender</i><b>1984</b></span>
+    <span class="metric metric-cap"><i>Cap height</i><b>1490</b></span>
+    <span class="metric metric-x"><i>x-height</i><b>1118</b></span>
+    <span class="metric metric-base"><i>Baseline</i><b>0</b></span>
+    <span class="metric metric-desc"><i>Descender</i><b>−494</b></span>
+  </div>
+  <h1 class="hero-name">Eixample</h1>
+</header>
+
+<section class="font-detail-flat font-detail-about">
+  <div class="font-detail-about-text">
+    <p>Eixample is based on Inter and adds a width axis. It runs from UltraCompressed at 30 to UltraExpanded at 150, with every weight from Thin to Black and optical sizes from 6 to 80 in one variable file. That makes it a free alternative to SF Pro, Apple's San Francisco, for websites, Android, Windows and print.</p>
+    <p>5 sets of alternates change the drawing: an R with the leg starting at the stem, Bends with curved terminals, Arches with round corners on n, m, r, u, w and y, Bowls with no spurs on a, b, d, g, p and q, and Cuts with flat apexes. Cuts is still in testing and ships in a separate file.</p>
+  </div>
+  <div class="font-detail-facts">
+    <div class="info-table">
+      <div class="info-row"><span class="text-author">Released</span><span class="text-sidebar-title">2026</span></div>
+      <div class="info-row"><span class="text-author">Type</span><span class="text-sidebar-title">Variable, 41 Alternates</span></div>
+      <div class="info-row"><span class="text-author">Axes</span><span class="text-sidebar-title">Width 30–150, Weight 100–900, Optical size 6–80</span></div>
+      <div class="info-row"><span class="text-author">Author</span><span class="text-sidebar-title">Stas Polyakov, based on Inter by Rasmus Andersson</span></div>
+      <div class="info-row"><span class="text-author">License</span><span class="text-sidebar-title">SIL Open Font License</span></div>
+      <div class="info-row"><span class="text-author">Source</span><a class="text-sidebar-title" href="https://github.com/plkv/eixample">GitHub</a></div>
+      <div class="info-row"><span class="text-author">Languages</span><span class="text-sidebar-title">Latin, Cyrillic, Greek</span></div>
+      <div class="info-row"><span class="text-author">Glyphs</span><span class="text-sidebar-title">3258 in 162 named styles</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Specimen, after GT Planar, in 7 logical groups: narrow, wide, and the
+     alternate groups R, Bends, Arches, Bowls and Cuts. Each group shows only itself, across
+     widths, weights and sizes. Display settings are fitted by site.js. -->
+<!-- Specimen, after GT Planar, coloured like GT Standard: 7 logical groups,
+     narrow, wide and the alternate groups R, Bends, Arches, Bowls and Cuts, each on its own
+     ground and showing only itself. Display settings are fitted by site.js. -->
+<div class="specimen-groups" id="specimen">
+<section class="spec-group g-narrow" id="narrow">
+  <h2 class="spec-title">Tight schedule</h2>
+  <figure class="spec-cell span-6">
+    <figcaption><span>UltraCompressed Thin</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-board" data-fit>R2 Nord 14:05 Aeroport T2<br>via Sants, Bellvitge, El Prat<br>Platform 4, on time, 8 cars</p>
+  </figure>
+  <figure class="spec-cell span-6">
+    <figcaption><span>Compressed Bold</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-word ex-w62" data-fit>Passeig de Gràcia, Rive Gauche, SoHo</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Compressed Regular</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-mid ex-c62">Cerdà cut the corners off every block in the Eixample.</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Condensed Medium</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-mid ex-c75">Guimard drew every metro sign in Paris by hand.</p>
+  </figure>
+</section>
+<section class="spec-group g-wide" id="wide">
+  <h2 class="spec-title">Grand avenues</h2>
+  <figure class="spec-cell span-6">
+    <figcaption><span>UltraExpanded Bold</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-stack ex-w150 ex-k700" data-fit>Sants<br>Horta<br>Gràcia</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>SemiExpanded Regular</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-mid ex-c112">Plane trees line the Champs-Élysées.</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Expanded Bold</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-mid ex-c125">Broadway kept its diagonal.</p>
+  </figure>
+</section>
+<section class="spec-group g-r" id="r">
+  <h2 class="spec-title">The other R</h2>
+  <figure class="spec-cell span-6">
+    <figcaption><span>Compressed Black, Alternate R</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-stack ex-w62 ex-k900 ex-r" data-fit>Riera Alta<br>Rec Comtal<br>Ronda Nord</p>
+  </figure>
+  <figure class="spec-cell span-2">
+    <figcaption><span>UltraCompressed Black, Alternate R</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w30 ex-k900 ex-r" data-fit data-fit-group="r">Riera Alta</p>
+  </figure>
+  <figure class="spec-cell span-2">
+    <figcaption><span>Condensed SemiBold, Alternate R</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w75 ex-k600 ex-r" data-fit data-fit-group="r">Rambla</p>
+  </figure>
+  <figure class="spec-cell span-2">
+    <figcaption><span>UltraExpanded Light, Alternate R</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w150 ex-k300 ex-r" data-fit data-fit-group="r">Ribes</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Normal Regular, Alternate R</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-text ex-r">Riera Alta runs into the Ronda, and the Rambla del Raval opens onto the Rec Comtal.</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Normal Medium, Alternate R</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-body ex-c100 ex-r">Rubí, Reus, Roses and Ripoll: Rodalies trains reach most of the region from Barcelona Sants within 2 hours, and the regional R lines run every half hour on weekdays.</p>
+  </figure>
+</section>
+<section class="spec-group g-bends" id="bends-specimen">
+  <h2 class="spec-title">Sharp turns</h2>
+  <figure class="spec-cell span-6">
+    <figcaption><span>Condensed Black, Bends</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-stack ex-w75 ex-k900 ex-bends" data-fit>Tarragona<br>Gràcia Fira<br>Ferry gate</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>UltraCompressed ExtraBold, Bends</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w30 ex-k800 ex-bends" data-fit data-fit-group="bends">Ferrocarrils</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Normal Light, Bends</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w100 ex-k300 ex-bends" data-fit data-fit-group="bends">Montjuïc</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Condensed Regular, Bends</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-text ex-c75r ex-bends">Every flight log starts with fuel, weight and heading, then the target gate at El Prat.</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Normal Regular, Bends</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-body ex-bends">Gravity pulls the trajectory down long before the target is in sight. The pilot trims the rudder, adjusts the flaps and glides towards the runway, 40 minutes after take-off from Gatwick.</p>
+  </figure>
+</section>
+<section class="spec-group g-arches" id="arches">
+  <h2 class="spec-title">Soft shoulders</h2>
+  <figure class="spec-cell span-6">
+    <figcaption><span>Normal SemiBold, Arches</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-stack ex-w100 ex-k600 ex-arches" data-fit>Muntaner<br>Urquinaona<br>Gramercy</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>UltraCompressed ExtraBold, Arches</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w30 ex-k800 ex-arches" data-fit data-fit-group="arches">Queens Midtown Tunnel</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Normal Light, Arches</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w100 ex-k300 ex-arches" data-fit data-fit-group="arches">Couronnes</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Condensed Regular, Arches</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-text ex-c75r ex-arches">In Sunnyside the 7 train runs above Queens Boulevard on a long row of concrete arches.</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Normal Regular, Arches</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-body ex-arches">The attic of Casa Milà runs under 270 brick arches of varying height. Residents washed and hung their laundry there, and the air under the roof shields the rooms below from the summer sun.</p>
+  </figure>
+</section>
+<section class="spec-group g-bowls" id="bowls">
+  <h2 class="spec-title">Full Bauhaus</h2>
+  <figure class="spec-cell span-6">
+    <figcaption><span>Expanded Bold, Bowls</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-stack ex-c125 ex-bowls" data-fit>Sagrada<br>Badalona<br>Bogatell</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>UltraCompressed ExtraBold, Bowls</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w30 ex-k800 ex-bowls" data-fit data-fit-group="bowls">Jacques Bonsergent</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Normal Light, Bowls</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w100 ex-k300 ex-bowls" data-fit data-fit-group="bowls">Abbesses</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Condensed Regular, Bowls</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-text ex-c75r ex-bowls">Board the purple line at Sagrada Família and stay on it all the way up to Badalona.</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Normal Regular, Bowls</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-body ex-bowls">A baker unpacks bread, baguettes and quiche before daybreak. By 8 the queue bends past the bridge, a dog pulls at its lead, and a boy on a red bike rings his bell at the pigeons.</p>
+  </figure>
+</section>
+<section class="spec-group g-cuts" id="cuts">
+  <h2 class="spec-title">Cut corners</h2>
+  <figure class="spec-cell span-6">
+    <figcaption><span>Compressed Black, Cuts</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-stack ex-w62 ex-k900 ex-cut" data-fit>Avinguda<br>Vallcarca<br>Wyckoff</p>
+  </figure>
+  <figure class="spec-cell span-2">
+    <figcaption><span>UltraCompressed Black, Cuts</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w30 ex-k900 ex-cut" data-fit data-fit-group="cuts">Vallcarca</p>
+  </figure>
+  <figure class="spec-cell span-2">
+    <figcaption><span>Normal Medium, Cuts</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w100 ex-k500 ex-cut" data-fit data-fit-group="cuts">Avinyó</p>
+  </figure>
+  <figure class="spec-cell span-2">
+    <figcaption><span>Expanded Light, Cuts</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-v ex-w125 ex-k300 ex-cut" data-fit data-fit-group="cuts">Wavy</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Normal Regular, Cuts</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-text ex-cut">Avinguda Meridiana, Via Augusta and the narrow streets of Vallvidrera.</p>
+  </figure>
+  <figure class="spec-cell span-3">
+    <figcaption><span>Normal Regular, Cuts</span><span class="spec-size"></span></figcaption>
+    <p class="ex ex-body ex-cut">Wavy awnings, narrow windows and a wide view over the Vallès: from Vallvidrera you can see the whole city, with Montjuïc to the west and the sea a pale strip beyond the towers.</p>
+  </figure>
+</section>
+</div>
+
+<!-- Objects set in Eixample -->
+<section class="font-detail-flat if-section" id="widths">
+
+
+  <!-- Objects set in Eixample -->
+  <div class="objects">
+
+    <!-- iPhone lock screen, drawn at iOS points: 402 x 874 screen inside a 14 pt bezel -->
+    <figure class="object o-phone">
+      <svg viewBox="0 0 430 902" role="img" aria-label="An iPhone lock screen">
+        <rect x="-4" y="178" width="4" height="34" rx="2" class="obj-shade"/>
+        <rect x="-4" y="236" width="4" height="64" rx="2" class="obj-shade"/>
+        <rect x="-4" y="314" width="4" height="64" rx="2" class="obj-shade"/>
+        <rect x="430" y="262" width="4" height="104" rx="2" class="obj-shade"/>
+        <rect x="0" y="0" width="430" height="902" rx="69" class="obj"/>
+        <rect x="14" y="14" width="402" height="874" rx="55" class="scr"/>
+        <rect x="152" y="25" width="126" height="37" rx="18.5" class="obj-island"/>
+        <!-- status bar: signal, wi-fi, battery, clear of the screen corner -->
+        <g class="on-scr-fill" transform="translate(-14 2)">
+          <rect x="320" y="41" width="3" height="5" rx="1"/><rect x="325" y="39" width="3" height="7" rx="1"/><rect x="330" y="37" width="3" height="9" rx="1"/><rect x="335" y="35" width="3" height="11" rx="1"/>
+          <path d="M353 39a10 10 0 0 1 14 0l-2 2a7 7 0 0 0-10 0z M356 42a6 6 0 0 1 8 0l-4 4z"/>
+          <rect x="375" y="35" width="25" height="12" rx="3.5" class="on-scr-line-thin"/>
+          <rect x="377" y="37" width="17" height="8" rx="2"/>
+          <rect x="401" y="39" width="1.5" height="4" rx="0.75"/>
+        </g>
+        <text x="215" y="98" class="t t-100 w-600 s-20 on-scr" text-anchor="middle" data-clock="phone-date">Thursday 24 December</text>
+        <!-- the lock screen clock is set tall: Eixample at width 30, stretched 1.29 times on the baseline to the height of the iOS 26 clock -->
+        <text x="212" y="515" class="t w-500 clock on-scr" text-anchor="middle" data-clock="phone-time" transform="translate(0 515) scale(1 1.29) translate(0 -515)">9:41</text>
+        <!-- notification stack: one card in front, a second peeking out below -->
+        <rect x="40" y="604" width="350" height="82" rx="20" class="scr-card-2"/>
+        <rect x="54" y="660" width="18" height="18" rx="5" class="scr-chip"/>
+        <text x="80" y="674" class="t t-100 w-600 s-13 on-scr">Messages</text>
+        <text x="149" y="674" class="t t-100 w-400 s-13 on-scr-2">3 notifications</text>
+        <text x="376" y="674" class="t t-100 w-400 s-13 on-scr-2" text-anchor="end">1m ago</text>
+        <rect x="26" y="562" width="378" height="88" rx="22" class="scr-card-front"/>
+        <rect x="40" y="577" width="38" height="38" rx="9" class="scr-chip"/>
+        <g class="chip-ink"><rect x="51" y="585" width="16" height="18" rx="4"/><rect x="53.5" y="588" width="11" height="6" rx="1.5" class="chip-window"/><circle cx="55" cy="599" r="1.4" class="chip-window"/><circle cx="63" cy="599" r="1.4" class="chip-window"/><path d="M53 603l-3 4h3l2-4zM65 603l3 4h-3l-2-4z"/></g>
+        <text x="90" y="591" class="t t-100 w-600 s-15 on-scr">Rodalies</text>
+        <text x="390" y="591" class="t t-100 w-400 s-13 on-scr-2" text-anchor="end">now</text>
+        <text x="90" y="612" class="t t-100 w-400 s-15 on-scr"><tspan x="90">R2 Nord to the airport leaves</tspan><tspan x="90" dy="20">Passeig de Gràcia at 14:05</tspan></text>
+        <!-- four circular widgets, as in iOS 26 -->
+        <g transform="translate(-5 0)">
+        <circle cx="85" cy="750" r="32" class="scr-card"/>
+        <text x="85" y="742" class="t t-100 w-600 s-11 on-scr-2" text-anchor="middle">R2N</text>
+        <text x="85" y="762" class="t t-100 w-600 s-17 on-scr" text-anchor="middle">14:05</text>
+        <circle cx="175" cy="750" r="32" class="scr-card"/>
+        <path d="M 31.5 7 C 30.396 7 29.5 7.896 29.5 9 L 29.5 10.074219 C 17.13482 10.927092 8.3991831 19.698782 6.5058594 32.845703 C 6.3848594 33.685703 6.9203125 34.482219 7.6953125 34.824219 C 8.4713125 35.167219 9.3847969 34.978328 9.9667969 34.361328 C 9.9887969 34.337328 12.226 32 15.5 32 C 19.396 32 21.881391 35.176219 21.900391 35.199219 C 22.276391 35.701219 22.891 35.998 23.5 36 C 24.114 36.001 24.721609 35.704219 25.099609 35.199219 C 25.123609 35.167219 27.608 32 31.5 32 C 35.396 32 37.881391 35.176219 37.900391 35.199219 C 38.277391 35.703219 38.87 36 39.5 36 C 40.13 36 40.722609 35.702219 41.099609 35.199219 C 41.123609 35.167219 43.608 32 47.5 32 C 50.59 32 53.066938 34.396062 53.085938 34.414062 C 53.676938 35.006062 54.573937 35.168406 55.335938 34.816406 C 56.095938 34.467406 56.613141 33.675656 56.494141 32.847656 C 54.600817 19.699786 45.86518 10.927094 33.5 10.074219 L 33.5 9 C 33.5 7.896 32.604 7 31.5 7 z M 31.5 35 C 30.5 35 29.5 35.501953 29.5 35.501953 L 29.5 50 C 29.5 51.103 28.603 52 27.5 52 C 26.397 52 25.5 51.103 25.5 50 C 25.5 48.896 24.604 48 23.5 48 C 22.396 48 21.5 48.896 21.5 50 C 21.5 53.309 24.191 56 27.5 56 C 30.809 56 33.5 53.309 33.5 50 L 33.5 35.498047 C 33.5 35.498047 32.5 35 31.5 35 z" class="on-scr-fill" transform="translate(175 742) scale(.44) translate(-31.5 -31.5)"/>
+        <text x="175" y="769" class="t t-100 w-600 s-13 on-scr" text-anchor="middle">0%</text>
+        <circle cx="265" cy="750" r="32" class="scr-card"/>
+        <circle cx="265" cy="750" r="24" class="ring-track-1" pathLength="100" stroke-dasharray="75 100" transform="rotate(135 265 750)"/>
+        <circle cx="265" cy="750" r="24" class="ring-fill" pathLength="100" stroke-dasharray="47 100" transform="rotate(135 265 750)"/>
+        <text x="265" y="758" class="t t-100 w-600 s-22 on-scr" text-anchor="middle">14</text>
+        <text x="251" y="776" class="t t-100 w-500 s-11 on-scr-2" text-anchor="middle">9</text>
+        <text x="279" y="776" class="t t-100 w-500 s-11 on-scr-2" text-anchor="middle">17</text>
+        <circle cx="355" cy="750" r="32" class="scr-card"/>
+        <text x="355" y="738" class="t t-100 w-600 s-11 on-scr-2" text-anchor="middle">NYC</text>
+        <text x="355" y="756" class="t t-100 w-600 s-17 on-scr" text-anchor="middle" data-clock="nyc-time">3:41</text>
+        <text data-clock="nyc-ampm" x="355" y="771" class="t t-100 w-600 s-11 on-scr-2" text-anchor="middle">AM</text>
+        </g>
+        <!-- flashlight, focus, camera, sized and placed from an iOS 26 screenshot -->
+        <circle cx="86" cy="834" r="30" class="scr-card"/>
+        <circle cx="344" cy="834" r="30" class="scr-card"/>
+        <!-- SF Symbols glyphs from Icons8 -->
+        <path d="M34.24 14.5L50.5 30.76c-3.216 3.215-6.479 3.07-7.01 3.07-2.01 0-3.91.78-5.33 2.2l-18.2 18.2c-.75.76-1.76 1.17-2.830 1.17s-2.07-.41-2.83-1.17l-3.53-3.53c-1.56-1.56-1.56-4.1 0-5.66l18.2-18.2c1.42-1.42 2.2-3.32 2.2-5.33C31.17 20.962 31.011 17.728 34.24 14.5zM29.561 37.561l4-4c.586-.585.586-1.536 0-2.121-.586-.586-1.535-.586-2.121 0l-4 4c-.586.585-.586 1.536 0 2.121C27.732 37.854 28.116 38 28.5 38S29.268 37.854 29.561 37.561zM54.09 21.51c.76.76 1.18 1.76 1.18 2.83s-.42 2.07-1.180 2.83l-1.47 1.47L36.36 12.38l1.47-1.48c1.51-1.51 4.15-1.51 5.66 0L54.09 21.51z" class="on-scr-fill" transform="translate(86 834) rotate(-45) scale(.46) translate(-32 -33)"/>
+        <path d="M55,26v17c0,4.411-3.589,8-8,8H17c-4.411,0-8-3.589-8-8V26c0-4.411,3.589-8,8-8h3.528c0.762,0,1.447-0.424,1.788-1.105l0.789-1.578C24.129,13.271,26.185,12,28.472,12h7.057c2.287,0,4.343,1.271,5.366,3.316l0.789,1.578C42.024,17.576,42.71,18,43.472,18H47C51.411,18,55,21.589,55,26z M43,34c0-6.065-4.935-11-11-11s-11,4.935-11,11s4.935,11,11,11S43,40.065,43,34z M39,34c0,3.86-3.141,7-7,7s-7-3.14-7-7s3.141-7,7-7S39,30.14,39,34z" class="on-scr-fill" transform="translate(344 834) scale(.5) translate(-32 -31.5)"/>
+        <path d="M55.68,36.83c0.32,0.45,0.41,1.02,0.22,1.57C52.59,47.73,43.72,54,33.83,54c-12.9,0-23.4-10.5-23.4-23.41c0-11.02,7.830-20.65,18.61-22.9c0.12-0.03,0.24-0.04,0.36-0.04c0.65,0,1.23,0.37,1.53,0.96c0.3,0.61,0.24,1.33-0.19,1.89C28.25,13.62,27,17,27,23c0.44,5.97,3.66,11.21,9,14c2.42,1.23,5.62,1.82,8.38,1.82c3.14,0,6.240-0.86,8.96-2.48c0.27-0.17,0.58-0.25,0.9-0.25C54.81,36.09,55.35,36.36,55.68,36.83z" class="on-scr-fill" transform="translate(161 833) scale(.32) translate(-33 -31)"/>
+        <text x="174" y="839" class="t t-100 w-500 s-15 on-scr">Do Not Disturb</text>
+        <rect x="145" y="872" width="140" height="5" rx="2.5" class="on-scr-fill"/>
+      </svg>
+    </figure>
+
+    <!-- Stopwatch, condensed -->
+    <figure class="object o-watch">
+      <svg viewBox="88 8 244 282" role="img" aria-label="A stopwatch set in Condensed">
+        <rect x="196" y="14" width="28" height="32" rx="4" class="obj"/>
+        <circle cx="210" cy="160" r="124" class="obj"/>
+        <circle cx="210" cy="160" r="108" class="obj-line"/>
+        <g data-watch-ticks><line x1="210.0" y1="52.0" x2="210.0" y2="66.0" class="tick-5"/><line x1="221.3" y1="52.6" x2="220.5" y2="60.5" class="tick"/><line x1="232.5" y1="54.4" x2="230.8" y2="62.2" class="tick"/><line x1="243.4" y1="57.3" x2="240.9" y2="64.9" class="tick"/><line x1="253.9" y1="61.3" x2="250.7" y2="68.6" class="tick"/><line x1="264.0" y1="66.5" x2="257.0" y2="78.6" class="tick-5"/><line x1="273.5" y1="72.6" x2="268.8" y2="79.1" class="tick"/><line x1="282.3" y1="79.7" x2="276.9" y2="85.7" class="tick"/><line x1="290.3" y1="87.7" x2="284.3" y2="93.1" class="tick"/><line x1="297.4" y1="96.5" x2="290.9" y2="101.2" class="tick"/><line x1="303.5" y1="106.0" x2="291.4" y2="113.0" class="tick-5"/><line x1="308.7" y1="116.1" x2="301.4" y2="119.3" class="tick"/><line x1="312.7" y1="126.6" x2="305.1" y2="129.1" class="tick"/><line x1="315.6" y1="137.5" x2="307.8" y2="139.2" class="tick"/><line x1="317.4" y1="148.7" x2="309.5" y2="149.5" class="tick"/><line x1="318.0" y1="160.0" x2="304.0" y2="160.0" class="tick-5"/><line x1="317.4" y1="171.3" x2="309.5" y2="170.5" class="tick"/><line x1="315.6" y1="182.5" x2="307.8" y2="180.8" class="tick"/><line x1="312.7" y1="193.4" x2="305.1" y2="190.9" class="tick"/><line x1="308.7" y1="203.9" x2="301.4" y2="200.7" class="tick"/><line x1="303.5" y1="214.0" x2="291.4" y2="207.0" class="tick-5"/><line x1="297.4" y1="223.5" x2="290.9" y2="218.8" class="tick"/><line x1="290.3" y1="232.3" x2="284.3" y2="226.9" class="tick"/><line x1="282.3" y1="240.3" x2="276.9" y2="234.3" class="tick"/><line x1="273.5" y1="247.4" x2="268.8" y2="240.9" class="tick"/><line x1="264.0" y1="253.5" x2="257.0" y2="241.4" class="tick-5"/><line x1="253.9" y1="258.7" x2="250.7" y2="251.4" class="tick"/><line x1="243.4" y1="262.7" x2="240.9" y2="255.1" class="tick"/><line x1="232.5" y1="265.6" x2="230.8" y2="257.8" class="tick"/><line x1="221.3" y1="267.4" x2="220.5" y2="259.5" class="tick"/><line x1="210.0" y1="268.0" x2="210.0" y2="254.0" class="tick-5"/><line x1="198.7" y1="267.4" x2="199.5" y2="259.5" class="tick"/><line x1="187.5" y1="265.6" x2="189.2" y2="257.8" class="tick"/><line x1="176.6" y1="262.7" x2="179.1" y2="255.1" class="tick"/><line x1="166.1" y1="258.7" x2="169.3" y2="251.4" class="tick"/><line x1="156.0" y1="253.5" x2="163.0" y2="241.4" class="tick-5"/><line x1="146.5" y1="247.4" x2="151.2" y2="240.9" class="tick"/><line x1="137.7" y1="240.3" x2="143.1" y2="234.3" class="tick"/><line x1="129.7" y1="232.3" x2="135.7" y2="226.9" class="tick"/><line x1="122.6" y1="223.5" x2="129.1" y2="218.8" class="tick"/><line x1="116.5" y1="214.0" x2="128.6" y2="207.0" class="tick-5"/><line x1="111.3" y1="203.9" x2="118.6" y2="200.7" class="tick"/><line x1="107.3" y1="193.4" x2="114.9" y2="190.9" class="tick"/><line x1="104.4" y1="182.5" x2="112.2" y2="180.8" class="tick"/><line x1="102.6" y1="171.3" x2="110.5" y2="170.5" class="tick"/><line x1="102.0" y1="160.0" x2="116.0" y2="160.0" class="tick-5"/><line x1="102.6" y1="148.7" x2="110.5" y2="149.5" class="tick"/><line x1="104.4" y1="137.5" x2="112.2" y2="139.2" class="tick"/><line x1="107.3" y1="126.6" x2="114.9" y2="129.1" class="tick"/><line x1="111.3" y1="116.1" x2="118.6" y2="119.3" class="tick"/><line x1="116.5" y1="106.0" x2="128.6" y2="113.0" class="tick-5"/><line x1="122.6" y1="96.5" x2="129.1" y2="101.2" class="tick"/><line x1="129.7" y1="87.7" x2="135.7" y2="93.1" class="tick"/><line x1="137.7" y1="79.7" x2="143.1" y2="85.7" class="tick"/><line x1="146.5" y1="72.6" x2="151.2" y2="79.1" class="tick"/><line x1="156.0" y1="66.5" x2="163.0" y2="78.6" class="tick-5"/><line x1="166.1" y1="61.3" x2="169.3" y2="68.6" class="tick"/><line x1="176.6" y1="57.3" x2="179.1" y2="64.9" class="tick"/><line x1="187.5" y1="54.4" x2="189.2" y2="62.2" class="tick"/><line x1="198.7" y1="52.6" x2="199.5" y2="60.5" class="tick"/></g>
+        <g class="t t-30 w-700 s-22" text-anchor="middle">
+          <text x="210" y="84">60</text><text x="210" y="248">30</text>
+        </g>
+        <text x="210" y="180" class="t t-30 w-800 s-56 tnum" text-anchor="middle" data-stopwatch>00:00.0</text>
+        <text x="210" y="206" class="t t-100 w-500 s-16" text-anchor="middle">On this site</text>
+      </svg>
+    </figure>
+
+
+    
+
+    <figure class="object o-shirt"><svg viewBox="6 0 308 340" role="img" aria-label="A football shirt seen from the back, Lamine Yamal 10"><path d="M100 20Q160 42 220 20L292 50L318 124L268 144L262 112V336H58V112L52 144L2 124L28 50Z" class="obj"/><path d="M100 20Q160 42 220 20L226 22.5Q160 52 94 22.5Z" class="obj-shade"/><path id="nameArc" d="M64 122Q160 100 256 122" fill="none"/><text class="t t-30 w-700 s-46"><textPath href="#nameArc" startOffset="50%" text-anchor="middle">lamine yamal</textPath></text><text x="160" y="296" class="t t-30 w-700 s-170 shirt-now" text-anchor="middle">10</text><text x="160" y="296" class="t t-30 w-700 s-170 shirt-then" text-anchor="middle" aria-hidden="true">19</text></svg></figure>
+
+    <!-- Tube, cast from a real hand cream: crimped end, shoulder, cap, a full label -->
+    <figure class="object o-tube">
+      <svg viewBox="18 0 206 720" role="img" aria-label="A tube of hand balm, its label printed straight onto the tube and running off the edge">
+        <defs><clipPath id="tube-print"><path d="M20 58h202v472c0 34-22 58-52 70l-10 6H84l-10-6c-30-12-52-36-52-70z" transform="matrix(1 0 0 -1 0 724)"/></clipPath></defs>
+        <!-- the tube stands cap up; the crimp sits at the foot -->
+        <g transform="matrix(1 0 0 -1 0 724)">
+          <path d="M20 58h202v472c0 34-22 58-52 70l-10 6H84l-10-6c-30-12-52-36-52-70z" class="obj"/>
+          <rect x="16" y="24" width="210" height="40" rx="3" class="obj"/>
+          <line x1="28" x2="28" y1="30" y2="58" class="ridge"/><line x1="34" x2="34" y1="30" y2="58" class="ridge"/><line x1="40" x2="40" y1="30" y2="58" class="ridge"/><line x1="46" x2="46" y1="30" y2="58" class="ridge"/><line x1="52" x2="52" y1="30" y2="58" class="ridge"/><line x1="58" x2="58" y1="30" y2="58" class="ridge"/><line x1="64" x2="64" y1="30" y2="58" class="ridge"/><line x1="70" x2="70" y1="30" y2="58" class="ridge"/><line x1="76" x2="76" y1="30" y2="58" class="ridge"/><line x1="82" x2="82" y1="30" y2="58" class="ridge"/><line x1="88" x2="88" y1="30" y2="58" class="ridge"/><line x1="94" x2="94" y1="30" y2="58" class="ridge"/><line x1="100" x2="100" y1="30" y2="58" class="ridge"/><line x1="106" x2="106" y1="30" y2="58" class="ridge"/><line x1="112" x2="112" y1="30" y2="58" class="ridge"/><line x1="118" x2="118" y1="30" y2="58" class="ridge"/><line x1="124" x2="124" y1="30" y2="58" class="ridge"/><line x1="130" x2="130" y1="30" y2="58" class="ridge"/><line x1="136" x2="136" y1="30" y2="58" class="ridge"/><line x1="142" x2="142" y1="30" y2="58" class="ridge"/><line x1="148" x2="148" y1="30" y2="58" class="ridge"/><line x1="154" x2="154" y1="30" y2="58" class="ridge"/><line x1="160" x2="160" y1="30" y2="58" class="ridge"/><line x1="166" x2="166" y1="30" y2="58" class="ridge"/><line x1="172" x2="172" y1="30" y2="58" class="ridge"/><line x1="178" x2="178" y1="30" y2="58" class="ridge"/><line x1="184" x2="184" y1="30" y2="58" class="ridge"/><line x1="190" x2="190" y1="30" y2="58" class="ridge"/><line x1="196" x2="196" y1="30" y2="58" class="ridge"/><line x1="202" x2="202" y1="30" y2="58" class="ridge"/><line x1="208" x2="208" y1="30" y2="58" class="ridge"/>
+          <rect x="88" y="604" width="66" height="14" class="obj-shade"/>
+          <rect x="76" y="616" width="90" height="84" rx="10" class="obj-shade"/>
+        </g>
+        <!-- printed on the tube: the column sits right of centre and runs off the edge -->
+        <g clip-path="url(#tube-print)">
+          <text x="36" y="224" class="t t-150 w-300 s-26">Garbí</text>
+          <text x="36" y="286" class="t t-30 w-900 s-46">Sea Fennel</text>
+          <text x="36" y="302" class="t t-125 w-600 s-11">Hand Balm</text>
+          <text x="36" y="330" class="t t-75 w-400 s-13"><tspan x="36">Bàlsam de mans</tspan><tspan x="36" dy="15">amb fonoll marí</tspan></text>
+          <text x="36" y="372" class="t t-62 w-800 s-11"><tspan x="36">Bergamot Rind, Sea Fennel, Cedar</tspan><tspan x="36" dy="13" class="w-400">Pell de bergamota, fonoll marí, cedre</tspan></text>
+          <text x="36" y="412" class="t t-75 w-500 s-11"><tspan x="36">A rich, quickly absorbed balm</tspan><tspan x="36" dy="13">for hands that spend the whole</tspan><tspan x="36" dy="13">day outside. Sea fennel and</tspan><tspan x="36" dy="13">bergamot keep the skin soft</tspan><tspan x="36" dy="13">through the dry months. Work</tspan><tspan x="36" dy="13">it into clean hands and cuticles</tspan><tspan x="36" dy="13">as often as needed.</tspan></text>
+          <text x="36" y="520" class="t t-75 w-400 s-11"><tspan x="36">Bàlsam ric que s'absorbeix de</tspan><tspan x="36" dy="13">pressa, per a mans que passen</tspan><tspan x="36" dy="13">el dia a fora. El fonoll marí i la</tspan><tspan x="36" dy="13">bergamota cuiden la pell durant</tspan><tspan x="36" dy="13">els mesos secs.</tspan></text>
+          <text x="36" y="612" class="t t-125 w-800 s-22">75 mL</text>
+          <text x="206" y="612" class="t t-62 w-500 s-11" text-anchor="end">2.5 fl oz</text>
+          <line x1="36" x2="206" y1="620" y2="620" class="rule-thin"/>
+          <text x="36" y="634" class="t t-62 w-700 s-11">Mercè Rodoreda</text>
+          <text x="206" y="650" class="t t-75 w-500 s-11" text-anchor="end">Carrer del Consell de Cent</text>
+        </g>
+      </svg>
+    </figure>
+
+
+      </div>
+
+  <div class="objects objects-2">
+    <figure class="object o-books"><svg viewBox="0 0 312 410" role="img" aria-label="A row of books"><rect x="0" y="74" width="44" height="336" rx="2" class="obj"/><g class="a-arches" transform="translate(22 74) rotate(90)"><text x="18" y="-1.1" class="t t-75 w-800 s-16">Exercises in Style</text><text x="18" y="12.6" class="t t-100 w-500 s-12">Raymond Queneau</text></g><rect x="48" y="38" width="60" height="372" rx="2" class="obj"/><g class="a-bends" transform="translate(78 38) rotate(90)"><text x="18" y="10.9" class="t t-62 w-900 s-30">Species of Spaces</text><text x="354" y="4.4" class="t t-100 w-500 s-12" text-anchor="end">Georges Perec</text></g><rect x="112" y="110" width="24" height="300" rx="2" class="obj"/><g class="a-cuts" transform="translate(124 110) rotate(90)"><text x="150" y="4.4" class="t t-62 w-700 s-12" text-anchor="middle">Here Is New York, E. B. White</text></g><rect x="140" y="6" width="80" height="404" rx="2" class="obj"/><g class="a-double" transform="translate(180 6) rotate(90)"><text x="18" y="19.6" class="t t-150 w-900 s-54">Gaudí</text></g><line x1="150" x2="210" y1="358" y2="358" class="rule-thin"/><text x="180" y="378" class="t t-62 w-600 s-12" text-anchor="middle"><tspan x="180" class="a-double">Gijs van</tspan><tspan x="180" dy="14">Hensbergen</tspan></text><rect x="224" y="26" width="46" height="384" rx="2" class="obj"/><g class="a-leg" transform="translate(247 26) rotate(90)"><text x="18" y="4.4" class="t t-100 w-500 s-12">Victor Papanek</text><text x="366" y="8.0" class="t t-75 w-700 s-22" text-anchor="end">Design for the Real World</text></g><rect x="274" y="58" width="38" height="352" rx="2" class="obj"/><g class="a-bowls" transform="translate(293 58) rotate(90)"><text x="18" y="8.0" class="t t-150 w-800 s-22">Barcelona</text><text x="334" y="5.8" class="t t-30 w-700 s-16" text-anchor="end">Robert Hughes</text></g></svg></figure>
+    
+    <!-- Desk clock: a real alarm clock body around a display set in Eixample -->
+    <figure class="object o-badge">
+      <svg viewBox="0 0 240 440" role="img" aria-label="A festival badge for Rasmus Andersson on a lanyard, the name set in UltraCompressed">
+        <!-- the clip on its lanyard threads through the slot -->
+        <rect x="106" y="0" width="28" height="70" class="obj"/>
+        <rect x="100" y="66" width="40" height="26" rx="4" class="obj-shade"/>
+        <rect x="4" y="104" width="232" height="332" rx="14" class="obj"/>
+        <!-- the festival name fills the field in white, under the text -->
+        <path d="M41.6 424.4Q33 424.4 26.8 421.1Q20.6 417.8 17.3 411.6Q14 405.4 14 396.8V167.2Q14 158.7 17.3 152.5Q20.6 146.3 26.8 143Q33 139.7 41.6 139.7Q50.1 139.7 56.3 143Q62.5 146.3 65.8 152.5Q69 158.7 69 167.2V396.9Q69 405.4 65.8 411.6Q62.5 417.8 56.3 421.1Q50.1 424.4 41.6 424.4ZM41.6 404.3Q42.8 404.3 43.7 403.8Q44.7 403.3 45.1 402.3Q45.6 401.3 45.6 399.9V164.3Q45.6 162.9 45.1 161.9Q44.7 160.8 43.7 160.3Q42.8 159.8 41.6 159.8Q40.3 159.8 39.4 160.3Q38.5 160.8 37.9 161.9Q37.4 163 37.4 164.4V399.7Q37.4 401.1 37.9 402.2Q38.5 403.3 39.4 403.8Q40.3 404.3 41.6 404.3ZM78.6 422.6V141.5H121.9V161.1H100.8V275.8H121V294.5H100.8V422.6ZM130.7 422.6V141.5H174V161.1H152.8V275.8H173V294.5H152.8V422.6ZM182.7 422.6V141.5H226V161.1H204.8V275.8H225.1V294.5H204.8V422.6Z" class="knock"/>
+        <rect x="96" y="118" width="48" height="10" rx="5" class="hole"/>
+        <rect x="115" y="90" width="10" height="34" rx="3" class="obj-shade"/>
+        <!-- the festival on top in its widest cut, role and name together at the foot -->
+        <text x="24" y="290" class="t t-100 w-400 s-12">Speaker</text>
+        <text x="24" y="305" class="t t-100 w-400 s-12">Type designer</text>
+        
+        <text x="24" y="158" class="t t-150 w-900 s-12">Barcelona</text>
+        <text x="216" y="158" class="t t-150 w-900 s-12" text-anchor="end">2026</text>
+        <text x="22" y="361" font-size="59.6" letter-spacing="-0.6" class="t t-30 w-800" data-badge-name><tspan x="22">RASMUS</tspan><tspan x="22" dy="51">ANDERSSON</tspan></text>
+      </svg>
+    </figure>
+    <figure class="object o-receipt"><svg viewBox="0 0 220 460" role="img" aria-label="A shop receipt"><path d="M0 0H220V452L215 460L210 452L205 460L200 452L195 460L190 452L185 460L180 452L175 460L170 452L165 460L160 452L155 460L150 452L145 460L140 452L135 460L130 452L125 460L120 452L115 460L110 452L105 460L100 452L95 460L90 452L85 460L80 452L75 460L70 452L65 460L60 452L55 460L50 452L45 460L40 452L35 460L30 452L25 460L20 452L15 460L10 452L5 460L0 452Z" class="obj"/><text x="110" y="40" class="t t-150 w-800 s-18" text-anchor="middle">Drops of Jupiter</text><text x="110" y="58" class="t t-62 w-500 s-13" text-anchor="middle">Carrer de València 350, Barcelona</text><line x1="18" x2="202" y1="76" y2="76" class="dash"/><text x="18" y="100" class="t t-62 w-500 s-13">Benedict con salmón</text><text x="202" y="100" class="t t-62 w-500 s-13 tnum" text-anchor="end">16,50</text><text x="18" y="120" class="t t-62 w-500 s-13">Shakshuka</text><text x="202" y="120" class="t t-62 w-500 s-13 tnum" text-anchor="end">12,50</text><text x="18" y="140" class="t t-62 w-500 s-13">American breakfast</text><text x="202" y="140" class="t t-62 w-500 s-13 tnum" text-anchor="end">14,00</text><text x="18" y="160" class="t t-62 w-500 s-13">Danish breakfast</text><text x="202" y="160" class="t t-62 w-500 s-13 tnum" text-anchor="end">12,00</text><text x="18" y="180" class="t t-62 w-500 s-13">Scrambled eggs, shrimp</text><text x="202" y="180" class="t t-62 w-500 s-13 tnum" text-anchor="end">13,50</text><text x="18" y="200" class="t t-62 w-500 s-13">Potato omelette</text><text x="202" y="200" class="t t-62 w-500 s-13 tnum" text-anchor="end">10,00</text><line x1="18" x2="202" y1="218" y2="218" class="dash"/><text x="18" y="250" class="t t-62 w-700 s-13">Total</text><text x="202" y="251" class="t t-150 w-800 s-18" text-anchor="end">78,50 €</text><text x="18" y="276" class="t t-62 w-500 s-13">Targeta</text><text x="202" y="276" class="t t-62 w-500 s-13" text-anchor="end">78,50</text><text x="18" y="294" class="t t-62 w-500 s-13 ink-2">IVA 10% inclòs</text><text x="202" y="294" class="t t-62 w-500 s-13 ink-2" text-anchor="end">7,14</text><line x1="18" x2="202" y1="310" y2="310" class="dash"/><text x="18" y="332" class="t t-62 w-500 s-13">24/12/26 14:02</text><text x="202" y="332" class="t t-62 w-500 s-13" text-anchor="end">Taula 7, tiquet 0418</text><g class="bars"><rect x="30" y="348" width="3" height="40"/><rect x="35" y="348" width="2" height="40"/><rect x="39" y="348" width="1" height="40"/><rect x="41" y="348" width="2" height="40"/><rect x="46" y="348" width="1" height="40"/><rect x="49" y="348" width="1" height="40"/><rect x="53" y="348" width="1" height="40"/><rect x="57" y="348" width="3" height="40"/><rect x="62" y="348" width="1" height="40"/><rect x="65" y="348" width="1" height="40"/><rect x="67" y="348" width="1" height="40"/><rect x="69" y="348" width="3" height="40"/><rect x="73" y="348" width="2" height="40"/><rect x="77" y="348" width="1" height="40"/><rect x="81" y="348" width="1" height="40"/><rect x="84" y="348" width="1" height="40"/><rect x="88" y="348" width="2" height="40"/><rect x="92" y="348" width="1" height="40"/><rect x="95" y="348" width="1" height="40"/><rect x="99" y="348" width="1" height="40"/><rect x="103" y="348" width="3" height="40"/><rect x="108" y="348" width="1" height="40"/><rect x="111" y="348" width="3" height="40"/><rect x="115" y="348" width="1" height="40"/><rect x="117" y="348" width="1" height="40"/><rect x="120" y="348" width="2" height="40"/><rect x="123" y="348" width="1" height="40"/><rect x="126" y="348" width="1" height="40"/><rect x="128" y="348" width="3" height="40"/><rect x="133" y="348" width="3" height="40"/><rect x="137" y="348" width="3" height="40"/><rect x="142" y="348" width="1" height="40"/><rect x="145" y="348" width="1" height="40"/><rect x="147" y="348" width="1" height="40"/><rect x="150" y="348" width="1" height="40"/><rect x="153" y="348" width="1" height="40"/><rect x="155" y="348" width="3" height="40"/><rect x="160" y="348" width="1" height="40"/><rect x="162" y="348" width="2" height="40"/><rect x="165" y="348" width="2" height="40"/><rect x="168" y="348" width="2" height="40"/><rect x="173" y="348" width="1" height="40"/><rect x="177" y="348" width="1" height="40"/><rect x="179" y="348" width="3" height="40"/><rect x="184" y="348" width="1" height="40"/><rect x="188" y="348" width="1" height="40"/></g><text x="110" y="420" class="t t-62 w-500 s-13" text-anchor="middle">Gràcies</text></svg></figure>
+  </div>
+
+</section>
+
+
+
+<!-- Other alternates as pairs -->
+<section class="font-detail-flat if-section" id="alternates">
+  <div class="pairs" id="pairs"></div>
+</section>
+
+<!-- Tester: one TypeDump card, every axis and the alternates on one line of text -->
+<div class="font-detail-flat spec-wrap" id="tester">
+  <div class="v2-card spec-card">
+    <div class="spec-bar">
+      <button type="button" class="v2-button v2-button-active" data-preset="Pangrams">Pangrams</button>
+      <button type="button" class="v2-button v2-button-inactive" data-preset="Names">Names</button>
+      <button type="button" class="v2-button v2-button-inactive" data-preset="Key Glyphs">Key Glyphs</button>
+      <button type="button" class="v2-button v2-button-inactive" data-preset="Basic">Basic</button>
+      <button type="button" class="v2-button v2-button-inactive" data-preset="Paragraph">Paragraph</button>
+      <button type="button" class="v2-button v2-button-inactive" data-preset="Brands">Brands</button>
+    </div>
+    <div class="font-detail-controls">
+      <div class="td-slider font-detail-slider"><div class="td-slider-header"><span>Width</span><b data-out></b></div><div class="td-track" tabindex="0" role="slider" aria-label="Width" data-axis="wdth" data-min="30" data-max="150" data-step="0.5" data-value="62.5"><div class="td-fill"></div><div class="td-thumb"></div></div></div>
+      <div class="td-slider font-detail-slider"><div class="td-slider-header"><span>Weight</span><b data-out></b></div><div class="td-track" tabindex="0" role="slider" aria-label="Weight" data-axis="wght" data-min="100" data-max="900" data-step="1" data-value="700"><div class="td-fill"></div><div class="td-thumb"></div></div></div>
+      <div class="td-slider font-detail-slider"><div class="td-slider-header"><span>Optical size</span><b data-out></b></div><div class="td-track" tabindex="0" role="slider" aria-label="Optical size" data-axis="opsz" data-min="13" data-max="32" data-step="1" data-value="13"><div class="td-fill"></div><div class="td-thumb"></div></div></div>
+      <div class="td-slider font-detail-slider"><div class="td-slider-header"><span>Size</span><b data-out></b></div><div class="td-track" tabindex="0" role="slider" aria-label="Size" data-axis="size" data-min="24" data-max="240" data-step="1" data-value="120"><div class="td-fill"></div><div class="td-thumb"></div></div></div>
+    </div>
+    <div class="spec-bar spec-bar-case">
+      <button type="button" class="v2-button v2-button-inactive" data-feat="ss09">Bends</button>
+      <button type="button" class="v2-button v2-button-inactive" data-feat="ss11">Arches</button>
+      <button type="button" class="v2-button v2-button-inactive" data-feat="ss12">Bowls</button>
+      <button type="button" class="v2-button v2-button-inactive" data-feat="cv15">Alternate R</button>
+      <button type="button" class="v2-button v2-button-inactive" data-feat="cv11">Double-storey a</button>
+      <button type="button" class="v2-button v2-button-inactive" data-feat="ss01">Open digits</button>
+      <button type="button" class="v2-button v2-button-inactive" data-feat="ss02">Disambiguation</button>
+    </div>
+    <div class="spec-text tester-text" id="testerText" contenteditable="plaintext-only" spellcheck="false">Grumpy DJ wizards make 10 toxic brews for the evil Queen and Jack.</div>
+  </div>
+</div>
+
+<!-- Character set: TypeDump's glyph map -->
+<section class="font-detail-flat font-detail-glyphs" id="glyphs">
+  <div class="font-detail-glyph-preview">
+    <div class="glyph-bar">
+      <div class="font-detail-align-group" role="group" aria-label="Width of the character set">
+        <button type="button" data-glyph-w="30" class="v2-button v2-button-inactive">30</button>
+        <button type="button" data-glyph-w="100" class="v2-button v2-button-inactive">100</button>
+        <button type="button" data-glyph-w="150" class="v2-button v2-button-active">150</button>
+      </div>
+      <span class="font-detail-pill" id="glyphCode">U+0067</span>
+    </div>
+    <!-- the glyph stands on its metric lines, so it never jumps between characters -->
+    <div class="glyph-stage">
+      <i class="gl gl-asc"></i><i class="gl gl-cap"></i><i class="gl gl-x"></i><i class="gl gl-base"></i><i class="gl gl-desc"></i>
+      <div class="font-detail-glyph-big" id="glyphBig">g</div>
+    </div>
+  </div>
+  <div class="font-detail-glyph-groups" id="glyphGroups"></div>
+</section>
+
+<div class="font-detail-flat faq-wrap">
+<!-- What is in the downloads -->
+<section class="faq" id="files">
+  <h2 class="spec-title faq-title">Pack light</h2>
+  <div>
+    <div class="file-head"><h3 class="faq-q">Eixample <span class="file-use">14 MB</span></h3><a class="v2-button v2-button-active" href="https://github.com/plkv/eixample/releases/download/v1.062/Eixample-1.062.zip" aria-label="Download Eixample, 14 MB" download>Download</a></div>
+    <p class="faq-a">One variable font for your computer and 6 lighter files for websites. Each web file has its own Latin and punctuation, so a site needs only one. The alternate R, Bends, Arches and Bowls are in all of them.</p>
+    <ul class="file-list">
+      <li><span class="file-name">Desktop</span><span class="file-use">Every width, weight and language</span><span class="file-size">7.9 MB</span><svg class="file-bar" height="2" aria-hidden="true"><rect width="100%" height="2" opacity=".15"/><rect width="100.0%" height="2"/></svg></li>
+      <li><span class="file-name">Web, full</span><span class="file-use">Every width, weight and language</span><span class="file-size">3.7 MB</span><svg class="file-bar" height="2" aria-hidden="true"><rect width="100%" height="2" opacity=".15"/><rect width="46.6%" height="2"/></svg></li>
+      <li><span class="file-name">Latin Extended</span><span class="file-use">Polish, Czech, Turkish, Vietnamese</span><span class="file-size">2.3 MB</span><svg class="file-bar" height="2" aria-hidden="true"><rect width="100%" height="2" opacity=".15"/><rect width="28.7%" height="2"/></svg></li>
+      <li><span class="file-name">Latin and Cyrillic</span><span class="file-use">Russian, Ukrainian, Bulgarian, Serbian</span><span class="file-size">1.3 MB</span><svg class="file-bar" height="2" aria-hidden="true"><rect width="100%" height="2" opacity=".15"/><rect width="16.5%" height="2"/></svg></li>
+      <li><span class="file-name">Latin and Greek</span><span class="file-use">Modern Greek</span><span class="file-size">1.3 MB</span><svg class="file-bar" height="2" aria-hidden="true"><rect width="100%" height="2" opacity=".15"/><rect width="16.0%" height="2"/></svg></li>
+      <li><span class="file-name">Latin</span><span class="file-use">English, Spanish, French, German</span><span class="file-size">1.0 MB</span><svg class="file-bar" height="2" aria-hidden="true"><rect width="100%" height="2" opacity=".15"/><rect width="12.9%" height="2"/></svg></li>
+      <li><span class="file-name">Latin, one width</span><span class="file-use">Every weight at width 100</span><span class="file-size">0.2 MB</span><svg class="file-bar" height="2" aria-hidden="true"><rect width="100%" height="2" opacity=".15"/><rect width="3.1%" height="2"/></svg></li>
+    </ul>
+    <div class="file-head"><h3 class="faq-q">Eixample Static <span class="file-use">55 MB</span></h3><a class="v2-button v2-button-inactive" href="https://github.com/plkv/eixample/releases/download/v1.062/Eixample-Static-1.062.zip" aria-label="Download Eixample Static, 55 MB" download>Download</a></div>
+    <p class="faq-a">162 styles in separate files, for apps that cannot read variable fonts.</p>
+  </div>
+</section>
+</div>
+
+<div class="font-detail-flat faq-wrap">
+<!-- Questions people ask about the font -->
+<section class="faq" id="faq">
+  <h2 class="spec-title faq-title">Questions</h2>
+  <div class="faq-list">
+      <details class="faq-item"><summary><h3 class="faq-q">Is Eixample free?</h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="faq-a">Yes. Eixample is released under the SIL Open Font License 1.1, so you can use it in commercial work, embed it in apps and websites, and change it. The font files cannot be sold on their own, and changed versions stay under the same license with a name of their own.</p></details>
+      <details class="faq-item"><summary><h3 class="faq-q">Can I use Eixample instead of SF Pro?</h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="faq-a">Yes. Apple licenses SF Pro, also known as San Francisco, for mock-ups of apps on its own platforms, and that license leaves out websites and embedding. Eixample is a free alternative for websites, apps on any system, print and commercial work.</p></details>
+      <details class="faq-item"><summary><h3 class="faq-q">Do the widths match SF Pro?</h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="faq-a">The scale is the same, from 30 to 150. SF Pro Compressed is 47, Condensed is 60 and Expanded is 132, so set the same number in Eixample. The letters follow Inter, so text comes out a little wider than in San Francisco.</p></details>
+      <details class="faq-item"><summary><h3 class="faq-q">How is Eixample different from Inter?</h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="faq-a">Inter comes in one width, and Inter Tight only changes the spacing. Eixample keeps the drawing and adds a width axis from 30 to 150, so you get a condensed, a compressed and an expanded Inter in one file. It also adds 5 sets of alternates: the alternate R, Bends, Arches, Bowls and Cuts.</p></details>
+      <details class="faq-item"><summary><h3 class="faq-q">Which widths does Eixample have?</h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="faq-a">Any width from 30 to 150. The named styles are UltraCompressed 30, Compressed 62.5, Condensed 75, SemiCondensed 87.5, Normal 100, SemiExpanded 112.5, Expanded 125, ExtraExpanded 133 and UltraExpanded 150, each in 9 weights from Thin to Black.</p></details>
+      <details class="faq-item"><summary><h3 class="faq-q">Which languages does Eixample support?</h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="faq-a">Latin, Cyrillic and Greek, 3258 glyphs in total, with figures, fractions, arrows and the punctuation of each script.</p></details>
+      <details class="faq-item"><summary><h3 class="faq-q">How do I turn on Bends, Arches, Bowls or the alternate R?</h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="faq-a">Bends is stylistic set ss09, Arches is ss11, Bowls is ss12, and the alternate R is character variant cv15. Bowls already includes Arches. In CSS write font-feature-settings: "ss09" or "cv15". Design apps show them in their OpenType panel.</p></details>
+      <details class="faq-item"><summary><h3 class="faq-q">Who made Eixample?</h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="faq-a">Stas Polyakov drew the width axis and the alternates on top of Inter by Rasmus Andersson.</p></details>
+  </div>
+</section>
+</div>
+
+<!-- The same question in 3 chats -->
+<section class="spec-group g-ask" id="ask">
+  <h2 class="spec-title">Second opinion</h2>
+  <a class="ask-cell span-2" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Feixample.typedump.com%2Fllms.txt%20first.%20Compare%20the%20Eixample%20typeface%20with%20SF%20Pro%20and%20Inter.%20Then%20ask%20me%20what%20I%20am%20making%20and%20tell%20me%20if%20it%20fits." target="_blank" rel="noopener" aria-label="Ask ChatGPT about Eixample">
+    <span class="ask-with"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9.20509 8.76514V6.50548C9.20509 6.31517 9.27649 6.17237 9.44293 6.07733L13.9861 3.46091C14.6046 3.10416 15.342 2.93772 16.103 2.93772C18.9573 2.93772 20.7651 5.14986 20.7651 7.50457C20.7651 7.67101 20.7651 7.86132 20.7412 8.05164L16.0316 5.29243C15.7462 5.12599 15.4607 5.12599 15.1753 5.29243L9.20509 8.76514ZM19.8136 17.566V12.1665C19.8136 11.8334 19.6708 11.5955 19.3854 11.4291L13.4152 7.95637L15.3656 6.83836C15.5321 6.74332 15.6749 6.74332 15.8413 6.83836L20.3845 9.45477C21.6928 10.216 22.5728 11.8334 22.5728 13.4032C22.5728 15.2108 21.5025 16.8759 19.8136 17.5657V17.566ZM7.80173 12.8088L5.8513 11.6671C5.68486 11.5721 5.61346 11.4293 5.61346 11.239V6.00616C5.61346 3.46114 7.56389 1.53436 10.2042 1.53436C11.2033 1.53436 12.1307 1.86746 12.9159 2.46205L8.2301 5.17374C7.94475 5.34018 7.80196 5.57801 7.80196 5.91112V12.809L7.80173 12.8088ZM12 15.2349L9.20509 13.6651V10.3352L12 8.76537L14.7947 10.3352V13.6651L12 15.2349ZM13.7958 22.4659C12.7967 22.4659 11.8693 22.1328 11.0841 21.5382L15.7699 18.8265C16.0553 18.6601 16.198 18.4223 16.198 18.0892V11.1912L18.1723 12.3329C18.3388 12.4279 18.4102 12.5707 18.4102 12.7611V17.9939C18.4102 20.5389 16.4359 22.4657 13.7958 22.4657V22.4659ZM8.15848 17.1617L3.61528 14.5453C2.30696 13.784 1.42701 12.1667 1.42701 10.5969C1.42701 8.76537 2.52115 7.12417 4.20987 6.43431V11.8575C4.20987 12.1906 4.35266 12.4284 4.63802 12.5948L10.5846 16.0437L8.63415 17.1617C8.46771 17.2567 8.32492 17.2567 8.15848 17.1617ZM7.897 21.0626C5.20919 21.0626 3.23488 19.0407 3.23488 16.5432C3.23488 16.3529 3.25875 16.1626 3.2824 15.9723L7.96817 18.684C8.25352 18.8504 8.53911 18.8504 8.82447 18.684L14.7947 15.2351V17.4948C14.7947 17.6851 14.7233 17.8279 14.5568 17.9229L10.0136 20.5394C9.39518 20.8961 8.6578 21.0626 7.89677 21.0626H7.897ZM13.7958 23.8929C16.6739 23.8929 19.0762 21.8475 19.6235 19.1358C22.2874 18.4459 24 15.9484 24 13.4034C24 11.7383 23.2865 10.121 22.002 8.95546C22.121 8.45591 22.1924 7.95637 22.1924 7.45705C22.1924 4.05573 19.4331 1.51048 16.2458 1.51048C15.6037 1.51048 14.9852 1.60553 14.3668 1.81971C13.2963 0.773101 11.8215 0.107117 10.2042 0.107117C7.32606 0.107117 4.92383 2.15259 4.37653 4.86428C1.7126 5.55414 0 8.05164 0 10.5967C0 12.2617 0.713506 13.8791 1.99795 15.0446C1.87904 15.5441 1.80764 16.0437 1.80764 16.543C1.80764 19.9443 4.56685 22.4896 7.75421 22.4896C8.39632 22.4896 9.01478 22.3945 9.63324 22.1803C10.7035 23.2269 12.1783 23.8929 13.7958 23.8929Z" fill="currentColor"/></svg>Ask</span>
+    <span class="ex ex-k800" style="font-variation-settings: 'wdth' 49.9" data-fit data-fit-group="ask">ChatGPT</span>
+  </a>
+  <a class="ask-cell span-2" href="https://claude.ai/new?q=Read%20https%3A%2F%2Feixample.typedump.com%2Fllms.txt%20first.%20Compare%20the%20Eixample%20typeface%20with%20SF%20Pro%20and%20Inter.%20Then%20ask%20me%20what%20I%20am%20making%20and%20tell%20me%20if%20it%20fits." target="_blank" rel="noopener" aria-label="Ask Claude about Eixample">
+    <span class="ask-with"><svg viewBox="0 0 50 50" width="24" height="24" aria-hidden="true"><path d="M19.861,27.625v-0.716l-16.65-0.681L2.07,25.985 L1,24.575l0.11-0.703l0.959-0.645l17.95,1.345l0.11-0.314L5.716,14.365l-0.729-0.924l-0.314-2.016L5.985,9.98l2.214,0.24 l11.312,8.602l0.327-0.353L12.623,5.977c0,0-0.548-2.175-0.548-2.697l1.494-2.029l0.827-0.266l2.833,0.995l7.935,17.331h0.314 l1.348-14.819l0.752-1.822l1.494-0.985l1.167,0.557l0.959,1.374l-2.551,14.294h0.425l0.486-0.486l8.434-10.197l1.092-0.862h2.065 l1.52,2.259l-0.681,2.334l-7.996,11.108l0.146,0.217l0.376-0.036l12.479-2.405l1.666,0.778l0.182,0.791l-0.655,1.617l-15.435,3.523 l-0.084,0.062l0.097,0.12l13.711,0.814l1.578,1.044L49,29.868l-0.159,0.972l-2.431,1.238l-13.561-3.254h-0.363v0.217l11.218,10.427 l0.256,1.154l-0.645,0.911l-0.681-0.097l-9.967-8.058h-0.256v0.34l5.578,8.35l0.243,2.162l-0.34,0.703l-1.215,0.425l-1.335-0.243 l-7.863-12.083l-0.279,0.159l-1.348,14.524l-0.632,0.742l-1.459,0.558l-1.215-0.924L21.9,46.597l2.966-14.939l-0.023-0.084 l-0.279,0.036L13.881,45.138l-0.827,0.327l-1.433-0.742l0.133-1.326l0.801-1.18l9.52-12.019l-0.013-0.314h-0.11l-12.69,8.239 l-2.259,0.292L6.03,37.505l0.12-1.494l0.46-0.486L19.861,27.625z" fill="currentColor"/></svg>Ask</span>
+    <span class="ex ex-k800" style="font-variation-settings: 'wdth' 74.6" data-fit data-fit-group="ask">Claude</span>
+  </a>
+  <a class="ask-cell span-2" href="https://www.perplexity.ai/search?q=Read%20https%3A%2F%2Feixample.typedump.com%2Fllms.txt%20first.%20Compare%20the%20Eixample%20typeface%20with%20SF%20Pro%20and%20Inter.%20Then%20ask%20me%20what%20I%20am%20making%20and%20tell%20me%20if%20it%20fits." target="_blank" rel="noopener" aria-label="Ask Perplexity about Eixample">
+    <span class="ask-with"><svg viewBox="-1.85 3.85 80 80" width="24" height="24" aria-hidden="true"><path d="M75.108 26.291L65.919 26.291L65.919 5.091C65.919 4.437 65.395 3.907 64.741 3.901L60.801 3.858C60.16 3.852 59.543 4.104 59.093 4.555L41.476 21.58L41.476 5.091C41.476 4.431 40.945 3.901 40.285 3.901L35.969 3.901C35.309 3.901 34.779 4.431 34.779 5.091L34.779 21.58L17.161 4.555C16.711 4.104 16.094 3.852 15.453 3.858L11.513 3.901C10.859 3.907 10.335 4.437 10.335 5.091L10.335 26.291L1.19 26.291C0.53 26.291 0 26.822 0 27.481L0 63.21C0 63.87 0.53 64.4 1.19 64.4L12.185 64.4L12.185 82.653C12.185 83.312 12.715 83.843 13.375 83.843L17.069 83.843C17.692 83.843 18.284 83.602 18.728 83.17L34.773 66.373L34.773 82.653C34.773 83.312 35.303 83.843 35.963 83.843L40.279 83.843C40.939 83.843 41.469 83.312 41.469 82.653L41.469 66.373L57.514 83.17C57.958 83.602 58.557 83.843 59.173 83.843L62.867 83.843C63.527 83.843 64.057 83.312 64.057 82.653L64.057 64.4L75.095 64.4C75.755 64.4 76.285 63.87 76.285 63.21L76.285 27.481C76.285 26.822 75.755 26.291 75.095 26.291L75.108 26.291ZM59.216 26.291L46.242 26.291L59.216 13.915L59.216 26.291ZM17.032 13.915L30.006 26.291L17.032 26.291L17.032 13.915ZM12.185 51.907L12.185 57.703L6.703 57.703L6.703 32.994L30.086 32.994L12.882 50.229C12.438 50.673 12.185 51.284 12.185 51.913L12.185 51.907ZM18.882 73.674L18.882 53.695L34.773 37.779L34.773 57.031L18.882 73.68L18.882 73.674ZM57.366 73.674L41.476 57.025L41.476 37.773L57.366 53.689L57.366 73.668L57.366 73.674ZM69.601 57.697L64.076 57.697L64.076 51.901C64.076 51.272 63.822 50.661 63.379 50.217L46.174 32.982L69.601 32.982L69.601 57.691L69.601 57.697Z" fill="currentColor"/></svg>Ask</span>
+    <span class="ex ex-k800" style="font-variation-settings: 'wdth' 30" data-fit data-fit-group="ask">Perplexity</span>
+  </a>
+</section>
+
+<footer class="font-detail-footer">
+  <span class="if-footer">Eixample 1.062 by Stas Polyakov, based on Inter by Rasmus Andersson. SIL Open Font License.</span>
+</footer>
+
+</div>
+<script src="site.js?v=e4dffea3"></script>
+</body>
+</html>

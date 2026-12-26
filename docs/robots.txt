@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eixample.typedump.com/sitemap.xml

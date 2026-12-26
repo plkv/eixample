@@ -378,12 +378,14 @@ addEventListener('pointerdown', () => delete document.documentElement.dataset.ke
 const fmt = (tz, locale, opts) => new Intl.DateTimeFormat(locale, { timeZone: tz, ...opts }).format(new Date())
 const clockEl = name => document.querySelector(`[data-clock="${name}"]`)
 const phoneTime = clockEl('phone-time')
-const PHONE_WIDTH = 337, PHONE_MAX = 421
+const PHONE_WIDTH = 337, PHONE_MAX = 421, DIGIT_HEIGHT = .7275
 const fitPhone = () => {
-  // the clock keeps the reference width whatever the digits, up to its base size
+  // the clock keeps the reference width whatever the digits, up to its base size,
+  // and its top stays under the date: a smaller size moves the baseline up
   phoneTime.style.fontSize = `${PHONE_MAX}px`
-  const w = phoneTime.getBBox().width
-  if (w > PHONE_WIDTH) phoneTime.style.fontSize = `${PHONE_MAX * PHONE_WIDTH / w}px`
+  const size = PHONE_MAX * Math.min(1, PHONE_WIDTH / phoneTime.getBBox().width)
+  phoneTime.style.fontSize = `${size}px`
+  phoneTime.setAttribute('dy', (size - PHONE_MAX) * DIGIT_HEIGHT)
 }
 const tickClocks = () => {
   phoneTime.textContent = fmt('Europe/Madrid', 'en-US', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s?[AP]M$/, '')

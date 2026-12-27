@@ -54,6 +54,9 @@
   --pad: 16px; /* TypeDump's page gutter, the same in every section */
   --print-white: #fff;
   --text: 18px;
+  /* the interface has 2 sizes: ui for the menu, buttons, rows and text, note for captions */
+  --ui: 16px; --ui-line: 24px;
+  --note: 14px; --note-line: 20px;
   /* TypeDump tokens, dark theme; the light theme below overrides them */
   --font-ui: "Eixample", system-ui, sans-serif;
   --font-ui-features: normal;
@@ -197,8 +200,8 @@ ol, ul { padding: 0; list-style: none; }
   display: flex;
   justify-content: space-between;
   border-top: 1px solid var(--gray-brd-prim);
-  font-size: 13px;
-  line-height: 16px;
+  font-size: var(--note);
+  line-height: var(--note-line);
   color: var(--fg-3);
   font-variation-settings: "wdth" 100;
 }
@@ -240,7 +243,7 @@ ol, ul { padding: 0; list-style: none; }
   display: flex;
   align-items: center;
   border-radius: var(--radius-component);
-  font-size: 14px;
+  font-size: var(--ui);
   font-weight: 500;
   white-space: nowrap;
   color: var(--gray-cont-prim);
@@ -286,7 +289,7 @@ html[data-menu] .if-sheet { translate: 0 0; opacity: 1; visibility: visible; tra
 .if-sheet-list a {
   display: flex; align-items: center;
   height: 52px; padding: 0 12px; border-radius: 14px;
-  font-size: 17px; font-weight: 500; color: var(--gray-cont-prim); text-decoration: none;
+  font-size: var(--ui); font-weight: 500; color: var(--gray-cont-prim); text-decoration: none;
 }
 .if-sheet-list a[aria-current] { background-color: var(--v2-overlay-btn-bg); }
 .if-sheet-get { display: flex; align-items: center; justify-content: center; margin: 16px 8px 0; height: 48px; text-decoration: none; }
@@ -328,7 +331,7 @@ html { scroll-padding-top: 88px; }
 .spec-group { --g-ink-2: var(--g-ink); --g-line: color-mix(in srgb, var(--g-ink) 22%, var(--g-bg)); }
 .g-bends .ex.ex-bends { color: var(--g-ink); }
 .spec-cell { margin: 0; border-top: 1px solid var(--gray-brd-prim); padding: 8px 0 24px; min-width: 0; }
-.spec-cell figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 500; line-height: 20px; color: var(--gray-cont-tert); }
+.spec-cell figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: var(--note); line-height: var(--note-line); font-weight: 500; color: var(--gray-cont-tert); }
 .span-6 { grid-column: span 6; }
 .spec-title + .spec-cell { border-top: 0; padding-top: 0; }
 .span-3 { grid-column: span 3; }
@@ -510,12 +513,13 @@ html { scroll-padding-top: 88px; }
 .pair:nth-last-child(-n+5) { border-bottom: 0; }
 .pair-from { color: var(--pair-dim); }
 .pair-to { color: var(--pair-ink); }
-.pair-name { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 500; line-height: 20px; color: var(--pair-label); white-space: nowrap; }
-.pair-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.pair-name b { flex-shrink: 0; }
+.pair-name { display: flex; justify-content: space-between; align-items: flex-end; height: var(--note-line); gap: 8px; font-size: var(--note); line-height: var(--note-line); font-weight: 500; color: var(--pair-label); white-space: nowrap; }
+.pair-name span { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.pair-name b { flex-shrink: 0; font-weight: 500; }
+/* a long name takes a second line upwards, the glyphs stay where they are */
 /* alternates Inter does not have: a green New mark, the way new screens are marked */
 .pair { position: relative; }
-.pair-new { position: absolute; top: 12px; left: 16px; font-size: 13px; font-style: normal; font-weight: 600; line-height: 20px; color: var(--new); }
+.pair-new { position: absolute; top: 12px; left: 16px; font-size: var(--note); line-height: var(--note-line); font-style: normal; font-weight: 500; color: var(--new); }
 
 /* Character set: TypeDump's glyph map with group titles and a width switch */
 .glyph-group-title { margin-bottom: 8px; }
@@ -543,6 +547,11 @@ html { scroll-padding-top: 88px; }
 /* glyph groups: a hairline over each, the name under it */
 .font-detail-glyph-groups > div + div { border-top: 1px solid var(--gray-brd-prim); padding-top: 12px; }
 
+/* TypeDump's own 14px and 12px, brought to the 2 sizes of this page */
+.v2-button { padding-block: 8px; font-size: var(--ui); line-height: var(--ui-line); }
+.text-author, .text-sidebar-title { font-size: var(--ui); line-height: var(--ui-line); }
+.font-detail-pill { font-size: var(--note); line-height: var(--note-line); }
+
 /* the focus ring is for the keyboard; a click does not leave one behind */
 .v2-button:focus:not(:focus-visible) { outline: none; }
 .v2-button:focus-visible { outline: 2px solid var(--gray-cont-sec); outline-offset: 2px; }
@@ -550,8 +559,8 @@ html { scroll-padding-top: 88px; }
 /* TypeDump slider (components/ui/slider.tsx): 20px track, fill to the thumb's
    centre, 24x20 thumb with an inset light core */
 .td-slider { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.td-slider-header { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--gray-cont-tert); }
-.td-slider-header b { font-weight: 500; font-feature-settings: "tnum"; }
+.td-slider-header { display: flex; justify-content: space-between; align-items: center; font-size: var(--ui); line-height: var(--ui-line); font-weight: 500; color: var(--gray-cont-tert); }
+.td-slider-header b { font-weight: 500; color: var(--gray-cont-prim); font-feature-settings: "tnum"; }
 .td-track {
   position: relative;
   height: 20px;
@@ -576,10 +585,15 @@ html { scroll-padding-top: 88px; }
 .tester-text { padding: 24px 16px 32px; color: var(--gray-cont-prim); outline: none; overflow-wrap: anywhere; line-height: 1.05; }
 
 .font-detail-footer { width: 100%; max-width: none; padding: 16px max(16px, calc(50% - 220px)); background: var(--g-bg); }
-.if-footer { font-size: 13px; font-weight: 500; color: var(--g-ink); }
+.if-footer { font-size: var(--note); line-height: var(--note-line); font-weight: 500; color: var(--g-ink); }
 
 /* Tablet */
-@media (max-width: 1000px) {
+@media (min-width: 641px) and (max-width: 1000px) {
+  .pairs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pair:nth-child(5n) { border-right: 1px solid var(--gray-brd-prim); }
+  .pair:nth-last-child(-n+5) { border-bottom: 1px solid var(--gray-brd-prim); }
+  .pair:nth-child(3n) { border-right: 0; }
+  .pair:nth-last-child(-n+3) { border-bottom: 0; }
 }
 
 /* Phone */
@@ -625,14 +639,14 @@ html { scroll-padding-top: 88px; }
 /* the downloads: a row for each file, its weight drawn under it */
 .file-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
 .file-list { margin: 0 0 48px; padding: 0; list-style: none; }
-.file-list li { display: grid; grid-template-columns: 11em minmax(0, 1fr) auto; gap: 0 16px; padding-top: 14px; font-size: 16px; line-height: 22px; }
+.file-list li { display: grid; grid-template-columns: 11em minmax(0, 1fr) auto; gap: 0 16px; padding-top: 14px; font-size: var(--ui); line-height: var(--ui-line); }
 .file-name, .file-size { color: var(--gray-cont-prim); }
 .file-size { font-variant-numeric: tabular-nums; }
 .file-use { color: var(--gray-cont-sec); }
 .file-bar { grid-column: 1 / -1; width: 100%; margin-top: 12px; fill: var(--gray-cont-prim); }
 /* the chats: 3 names of one size and one length */
 .ask-cell { min-width: 0; border-top: 1px solid var(--gray-brd-prim); padding: 16px 0 24px; color: var(--g-ink); text-decoration: none; transition: color 150ms ease; }
-.ask-with { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 600; line-height: 24px; }
+.ask-with { display: flex; align-items: center; gap: 8px; font-size: var(--ui); line-height: var(--ui-line); font-weight: 600; }
 .ask-cell .ex { display: block; color: inherit; }
 .ask-cell:focus-visible { outline: 2px solid var(--g-ink); outline-offset: 4px; }
 @media (hover: hover) { .ask-cell:hover { color: var(--signal); } }
@@ -647,12 +661,14 @@ html { scroll-padding-top: 88px; }
 .faq-item[open] summary svg { transform: rotate(180deg); }
 .faq-item::details-content { block-size: 0; overflow: hidden; transition: block-size 250ms var(--ease-out), content-visibility 250ms allow-discrete; }
 .faq-item[open]::details-content { block-size: auto; }
-.faq-q { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; color: var(--gray-cont-prim); }
-.faq-a { margin: 0 0 20px; max-width: 40em; font-size: 16px; line-height: 1.5; color: var(--gray-cont-sec); }
+.faq-q { margin: 0; font-size: var(--ui); line-height: var(--ui-line); font-weight: 600; color: var(--gray-cont-prim); }
+.faq-a { margin: 0 0 20px; max-width: 40em; font-size: var(--ui); line-height: var(--ui-line); color: var(--gray-cont-sec); }
 
 /* Until the font is in and site.js has fitted the specimen, the page stays
    hidden, so it appears once in its final layout instead of jumping */
-html.is-loading .font-detail-page { visibility: hidden; opacity: 0; }
+html.is-loading .font-detail-page { visibility: hidden; opacity: 0; animation: show 0s 6s forwards; }
+/* site.js shows the page within 4 seconds; if it never came, the page shows itself */
+@keyframes show { to { visibility: visible; opacity: 1; } }
 
 /* Motion, after Emil Kowalski's rules: transform, opacity and clip-path only,
    strong ease-out curves, every entrance played once */

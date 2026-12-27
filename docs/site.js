@@ -32,6 +32,7 @@ function segmented(selector, attr, onChange) {
       const on = x.getAttribute(attr) === value
       x.classList.toggle('v2-button-active', on)
       x.classList.toggle('v2-button-inactive', !on)
+      x.setAttribute('aria-pressed', on)
     })
   }
   return mark
@@ -265,6 +266,7 @@ document.querySelectorAll('#tester [data-feat]').forEach(b => b.addEventListener
   const on = !b.classList.contains('v2-button-active')
   b.classList.toggle('v2-button-active', on)
   b.classList.toggle('v2-button-inactive', !on)
+  b.setAttribute('aria-pressed', on)
   on ? feats.add(b.dataset.feat) : feats.delete(b.dataset.feat)
   paintTester()
 }))

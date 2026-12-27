@@ -60,7 +60,7 @@ SIL Open Font License 1.1. Free for commercial use, embedding and modification. 
 ```css
 @font-face {
   font-family: "Eixample";
-  src: url("Eixample.woff2") format("woff2");
+  src: url("Eixample-Full.woff2") format("woff2");
   font-weight: 100 900;
   font-stretch: 30% 150%;
 }

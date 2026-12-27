@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en" class="is-loading">
+<html lang="en">
 <head>
+<script>document.documentElement.className = "is-loading"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eixample, a free SF Pro alternative with condensed and expanded Inter</title>
@@ -22,7 +23,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Eixample free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eixample is released under the SIL Open Font License 1.1, so you can use it in commercial work, embed it in apps and websites, and change it. The font files cannot be sold on their own, and changed versions stay under the same license with a name of their own."}}, {"@type": "Question", "name": "Can I use Eixample instead of SF Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apple licenses SF Pro, also known as San Francisco, for mock-ups of apps on its own platforms, and that license leaves out websites and embedding. Eixample is a free alternative for websites, apps on any system, print and commercial work."}}, {"@type": "Question", "name": "Do the widths match SF Pro?", "acceptedAnswer": {"@type": "Answer", "text": "The scale is the same, from 30 to 150. SF Pro Compressed is 47, Condensed is 60 and Expanded is 132, so set the same number in Eixample. The letters follow Inter, so text comes out a little wider than in San Francisco."}}, {"@type": "Question", "name": "How is Eixample different from Inter?", "acceptedAnswer": {"@type": "Answer", "text": "Inter comes in one width, and Inter Tight only changes the spacing. Eixample keeps the drawing and adds a width axis from 30 to 150, so you get a condensed, a compressed and an expanded Inter in one file. It also adds 5 sets of alternates: the alternate R, Bends, Arches, Bowls and Cuts."}}, {"@type": "Question", "name": "Which widths does Eixample have?", "acceptedAnswer": {"@type": "Answer", "text": "Any width from 30 to 150. The named styles are UltraCompressed 30, Compressed 62.5, Condensed 75, SemiCondensed 87.5, Normal 100, SemiExpanded 112.5, Expanded 125, ExtraExpanded 133 and UltraExpanded 150, each in 9 weights from Thin to Black."}}, {"@type": "Question", "name": "Which languages does Eixample support?", "acceptedAnswer": {"@type": "Answer", "text": "Latin, Cyrillic and Greek, 3258 glyphs in total, with figures, fractions, arrows and the punctuation of each script."}}, {"@type": "Question", "name": "How do I turn on Bends, Arches, Bowls or the alternate R?", "acceptedAnswer": {"@type": "Answer", "text": "Bends is stylistic set ss09, Arches is ss11, Bowls is ss12, and the alternate R is character variant cv15. Bowls already includes Arches. In CSS write font-feature-settings: \"ss09\" or \"cv15\". Design apps show them in their OpenType panel."}}, {"@type": "Question", "name": "Who made Eixample?", "acceptedAnswer": {"@type": "Answer", "text": "Stas Polyakov drew the width axis and the alternates on top of Inter by Rasmus Andersson."}}]}</script>
 <link rel="preload" href="fonts/Eixample.woff2?v=1da44cc3" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="typedump.css?v=8e8e65ae">
-<link rel="stylesheet" href="site.css?v=892687cd">
+<link rel="stylesheet" href="site.css?v=7c9f59f9">
 <script>
 if (location.origin + "/" === "https://eixample.typedump.com/") {
   window.dataLayer = [];
@@ -81,7 +82,7 @@ if (location.origin + "/" === "https://eixample.typedump.com/") {
     <div class="info-table">
       <div class="info-row"><span class="text-author">Released</span><span class="text-sidebar-title">2026</span></div>
       <div class="info-row"><span class="text-author">Type</span><span class="text-sidebar-title">Variable, 41 Alternates</span></div>
-      <div class="info-row"><span class="text-author">Axes</span><span class="text-sidebar-title">Width 30–150, Weight 100–900, Optical size 6–80</span></div>
+      <div class="info-row"><span class="text-author">Axes</span><span class="text-sidebar-title">Width 30–150, Weight 100–900, Optical size 6–&#8288;80</span></div>
       <div class="info-row"><span class="text-author">Author</span><span class="text-sidebar-title">Stas Polyakov, based on Inter by Rasmus Andersson</span></div>
       <div class="info-row"><span class="text-author">License</span><span class="text-sidebar-title">SIL Open Font License</span></div>
       <div class="info-row"><span class="text-author">Source</span><a class="text-sidebar-title" href="https://github.com/plkv/eixample">GitHub</a></div>
@@ -420,12 +421,12 @@ if (location.origin + "/" === "https://eixample.typedump.com/") {
 <div class="font-detail-flat spec-wrap" id="tester">
   <div class="v2-card spec-card">
     <div class="spec-bar">
-      <button type="button" class="v2-button v2-button-active" data-preset="Pangrams">Pangrams</button>
-      <button type="button" class="v2-button v2-button-inactive" data-preset="Names">Names</button>
-      <button type="button" class="v2-button v2-button-inactive" data-preset="Key Glyphs">Key Glyphs</button>
-      <button type="button" class="v2-button v2-button-inactive" data-preset="Basic">Basic</button>
-      <button type="button" class="v2-button v2-button-inactive" data-preset="Paragraph">Paragraph</button>
-      <button type="button" class="v2-button v2-button-inactive" data-preset="Brands">Brands</button>
+      <button type="button" aria-pressed="true" class="v2-button v2-button-active" data-preset="Pangrams">Pangrams</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-preset="Names">Names</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-preset="Key Glyphs">Key Glyphs</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-preset="Basic">Basic</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-preset="Paragraph">Paragraph</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-preset="Brands">Brands</button>
     </div>
     <div class="font-detail-controls">
       <div class="td-slider font-detail-slider"><div class="td-slider-header"><span>Width</span><b data-out></b></div><div class="td-track" tabindex="0" role="slider" aria-label="Width" data-axis="wdth" data-min="30" data-max="150" data-step="0.5" data-value="62.5"><div class="td-fill"></div><div class="td-thumb"></div></div></div>
@@ -434,13 +435,13 @@ if (location.origin + "/" === "https://eixample.typedump.com/") {
       <div class="td-slider font-detail-slider"><div class="td-slider-header"><span>Size</span><b data-out></b></div><div class="td-track" tabindex="0" role="slider" aria-label="Size" data-axis="size" data-min="24" data-max="240" data-step="1" data-value="120"><div class="td-fill"></div><div class="td-thumb"></div></div></div>
     </div>
     <div class="spec-bar spec-bar-case">
-      <button type="button" class="v2-button v2-button-inactive" data-feat="ss09">Bends</button>
-      <button type="button" class="v2-button v2-button-inactive" data-feat="ss11">Arches</button>
-      <button type="button" class="v2-button v2-button-inactive" data-feat="ss12">Bowls</button>
-      <button type="button" class="v2-button v2-button-inactive" data-feat="cv15">Alternate R</button>
-      <button type="button" class="v2-button v2-button-inactive" data-feat="cv11">Double-storey a</button>
-      <button type="button" class="v2-button v2-button-inactive" data-feat="ss01">Open digits</button>
-      <button type="button" class="v2-button v2-button-inactive" data-feat="ss02">Disambiguation</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-feat="ss09">Bends</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-feat="ss11">Arches</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-feat="ss12">Bowls</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-feat="cv15">Alternate R</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-feat="cv11">Double-storey a</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-feat="ss01">Open digits</button>
+      <button type="button" aria-pressed="false" class="v2-button v2-button-inactive" data-feat="ss02">Disambiguation</button>
     </div>
     <div class="spec-text tester-text" id="testerText" contenteditable="plaintext-only" spellcheck="false">Grumpy DJ wizards make 10 toxic brews for the evil Queen and Jack.</div>
   </div>
@@ -451,9 +452,9 @@ if (location.origin + "/" === "https://eixample.typedump.com/") {
   <div class="font-detail-glyph-preview">
     <div class="glyph-bar">
       <div class="font-detail-align-group" role="group" aria-label="Width of the character set">
-        <button type="button" data-glyph-w="30" class="v2-button v2-button-inactive">30</button>
-        <button type="button" data-glyph-w="100" class="v2-button v2-button-inactive">100</button>
-        <button type="button" data-glyph-w="150" class="v2-button v2-button-active">150</button>
+        <button type="button" aria-pressed="false" data-glyph-w="30" class="v2-button v2-button-inactive">30</button>
+        <button type="button" aria-pressed="false" data-glyph-w="100" class="v2-button v2-button-inactive">100</button>
+        <button type="button" aria-pressed="true" data-glyph-w="150" class="v2-button v2-button-active">150</button>
       </div>
       <span class="font-detail-pill" id="glyphCode">U+0067</span>
     </div>
@@ -527,6 +528,6 @@ if (location.origin + "/" === "https://eixample.typedump.com/") {
 </footer>
 
 </div>
-<script src="site.js?v=a6d14834"></script>
+<script src="site.js?v=50c0793e"></script>
 </body>
 </html>

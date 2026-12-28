@@ -9,7 +9,7 @@ last_updated: 2026-12-28
 
 > Eixample adds a width axis to Inter, from UltraCompressed 30 to UltraExpanded 150, with weights 100 to 900, optical sizes and 41 alternates. Free under the SIL Open Font License.
 
-Eixample is a variable font by Stas Polyakov, based on Inter by Rasmus Andersson. Version 1.066.
+Eixample is a variable font by Stas Polyakov, based on Inter by Rasmus Andersson. Version 1.067.
 
 ## Pages
 
@@ -48,8 +48,8 @@ Latin, Cyrillic and Greek, 3258 glyphs.
 
 ## Files
 
-- Eixample-1.066.zip: the variable TTF and 6 WOFF2 files for websites. Full, Latin Extended, Latin and Cyrillic, Latin and Greek, Latin, and Latin at width 100 only. Every file has the alternate R, Bends, Arches and Bowls.
-- Eixample-Static-1.066.zip: 162 static TTF files for apps that cannot read variable fonts. The family name is Eixample Static.
+- Eixample-1.067.zip: the variable TTF and 6 WOFF2 files for websites. Full, Latin Extended, Latin and Cyrillic, Latin and Greek, Latin, and Latin at width 100 only. Every file has the alternate R, Bends, Arches and Bowls.
+- Eixample-Static-1.067.zip: 162 static TTF files for apps that cannot read variable fonts. The family name is Eixample Static.
 
 ## License
 

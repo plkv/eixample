@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Eixample";
-  src: url("fonts/Eixample.woff2?v=1da44cc3") format("woff2");
+  src: url("fonts/Eixample.woff2?v=a549f337") format("woff2");
   font-weight: 100 900;
   font-stretch: 30% 150%;
   font-display: block;
@@ -524,10 +524,12 @@ html { scroll-padding-top: 88px; }
 /* Character set: TypeDump's glyph map with group titles and a width switch */
 .glyph-group-title { margin-bottom: 8px; }
 .font-detail-glyph-grid button { font-variation-settings: "wdth" var(--gw, 150); }
+#glyphGroups { position: relative; }
+.glyph-probe { position: absolute; visibility: hidden; font-size: 100px; font-variation-settings: "wdth" 150; }
 /* No room for the big glyph beside the map: the picked one grows over 4 cells in its place */
 @media (max-width: 899px) {
   .font-detail-glyph-grid button { width: 100%; height: 100%; transition: background-color 150ms, color 150ms, width 200ms var(--ease-out), height 200ms var(--ease-out), margin 200ms var(--ease-out), font-size 200ms var(--ease-out); }
-  .font-detail-glyph-grid button[data-active=true] { position: relative; z-index: 1; width: 200%; height: 200%; margin: 0 -100% -100% 0; font-size: min(15vw, 56px); background-color: var(--gray-cont-prim); color: var(--gray-surface-prim); }
+  .font-detail-glyph-grid button[data-active=true] { position: relative; z-index: 1; width: 200%; height: 200%; margin: 0 -100% -100% 0; font-size: var(--grown); background-color: var(--gray-cont-prim); color: var(--gray-surface-prim); }
   .font-detail-glyph-grid button[data-active=true].to-left { margin-left: -100%; margin-right: 0; }
   .font-detail-glyph-grid button[data-active=true].to-top { margin-top: -100%; margin-bottom: 0; }
 }

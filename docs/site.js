@@ -136,6 +136,10 @@ for (const [title, chars] of GROUPS) {
   group.append(h, cells)
   glyphGroups.append(group)
 }
+// how wide a sign is at width 150, in em: the grown glyph keeps one size at every width
+const probe = document.createElement('span')
+probe.className = 'glyph-probe'
+glyphGroups.append(probe)
 let picked = null
 const beside = matchMedia('(min-width: 900px)')
 // the grown glyph stays inside its group: away from the right edge and the last row
@@ -145,6 +149,10 @@ const seat = () => {
   const i = cells.indexOf(picked), rows = Math.ceil(cells.length / cols)
   picked.classList.toggle('to-left', i % cols === cols - 1)
   picked.classList.toggle('to-top', rows > 1 && Math.floor(i / cols) === rows - 1)
+  // it fills the tile of 4 cells: 0.8 of its side, less for the widest ones
+  probe.textContent = picked.textContent
+  const side = 2 * picked.parentNode.clientWidth / cols
+  picked.style.setProperty('--grown', 0.8 * side / Math.max(1, probe.offsetWidth / 100) + 'px')
 }
 addEventListener('resize', seat)
 const pick = b => {

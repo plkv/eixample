@@ -270,7 +270,7 @@ const paintTester = () => {
   tester.style.fontVariationSettings = `"wdth" ${ax.wdth}` + (ax.opsz === 13 ? '' : `, "opsz" ${ax.opsz}`)
   tester.style.fontWeight = ax.wght
   tester.style.fontSize = `${ax.size}px`
-  tester.style.fontFeatureSettings = feats.size ? [...feats].map(f => `"${f}"`).join(', ') : 'normal'
+  tester.style.fontFeatureSettings = feats.size ? [...feats].join(' ').split(' ').map(f => `"${f}"`).join(', ') : 'normal'
 }
 const labels = { opsz: v => v === 13 ? 'Auto' : v === 14 ? 'Text' : v === 32 ? 'Display' : v, size: v => toPt(v) }
 document.querySelectorAll('#tester .td-track').forEach(track => {
@@ -311,6 +311,8 @@ featButtons.forEach(b => b.addEventListener('click', () => {
   const on = !b.classList.contains('v2-button-active')
   // one letter takes one form: the bent y switches the round y off
   if (on && b.dataset.text) featButtons.filter(o => o !== b && o.dataset.text === b.dataset.text && feats.has(o.dataset.feat)).forEach(o => setFeat(o, false))
+  // All and the single letters of its row replace each other
+  if (on) featButtons.filter(o => o.parentNode === b.parentNode && o.parentNode.dataset.letters && 'all' in o.dataset !== 'all' in b.dataset && feats.has(o.dataset.feat)).forEach(o => setFeat(o, false))
   setFeat(b, on)
   paintTester()
 }))

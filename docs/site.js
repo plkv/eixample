@@ -42,27 +42,35 @@ function segmented(selector, attr, onChange) {
 // are the feature settings of each side.
 const NEW = { isNew: true }
 const PAIRS = [
-  // new in Eixample, first and marked New
+  // new in Eixample, first and marked New; every set stands right before its own letters
   ['R', 'Alternate R', 'cv15', null, NEW],
+  ['g', 'Double-storey g', 'cv16', null, NEW],
   ['gy', 'Bends', 'ss09', null, NEW],
-  ['AV', 'Cuts', 'ss10', null, { isNew: true, family: '"Eixample Cuts", "Eixample"' }],
-  ['g', 'Curved g', 'cv16', null, NEW],
-  ['Q', 'Curved Q', 'cv17', null, NEW],
-  ['t', 'Curved t', 'cv18', null, NEW],
-  ['r', 'Curved r', 'cv19', null, NEW],
-  ['yg', 'Curved y and g', 'cv20', null, NEW],
-  ['a', 'Curved a', 'cv21', 'cv11', NEW],
-  ['f', 'Curved f', 'cv22', null, NEW],
-  ['j', 'Curved j', 'cv23', null, NEW],
-  ['J', 'Curved J', 'cv24', null, NEW],
-  ['l', 'Curved l', 'cv25', 'cv05', NEW],
+  ['Q', 'Bent Q', 'cv17', null, NEW],
+  ['t', 'Bent t', 'cv18', null, NEW],
+  ['r', 'Bent r', 'cv19', null, NEW],
+  ['y', 'Bent y', 'cv20', null, NEW],
+  ['g', 'Bent g', 'cv37', null, NEW],
+  ['a', 'Bent a', 'cv21', 'cv11', NEW],
+  ['f', 'Bent f', 'cv22', null, NEW],
+  ['j', 'Bent j', 'cv23', null, NEW],
+  ['J', 'Bent J', 'cv24', null, NEW],
+  ['l', 'Bent l', 'cv25', 'cv05', NEW],
   ['nu', 'Arches', 'ss11', null, NEW],
-  ['dg', 'Bowls', 'ss12', null, NEW],
   ['nm', 'Round n and m', 'cv26', null, NEW],
   ['r', 'Round r', 'cv28', null, NEW],
   ['п', 'Round п', 'cv29', null, NEW],
   ['w', 'Round w', 'cv30', null, NEW],
-  ['yg', 'Round y and g', 'cv31', null, NEW],
+  ['y', 'Round y', 'cv31', null, NEW],
+  ['dg', 'Bowls', 'ss12', null, NEW],
+  ['bp', 'Round b, d, p, q', 'cv36', null, NEW],
+  ['g', 'Round g', 'cv38', null, NEW],
+  ['NA', 'Round capitals', 'ss13', null, NEW],
+  ['N', 'Round N', 'cv32', null, NEW],
+  ['A', 'Round A', 'cv33', null, NEW],
+  ['Y', 'Round Y', 'cv34', null, NEW],
+  ['MW', 'Round M and W', 'cv35', null, NEW],
+  ['AV', 'Cuts', 'ss10', null, { isNew: true, family: '"Eixample Cuts", "Eixample"' }],
   // from Inter
   ['1', 'Alternate one', 'cv01'],
   ['4', 'Open four', 'cv02'],
@@ -94,7 +102,7 @@ function fillPairs(el, list) {
     cell.innerHTML = '<span class="pair-glyphs"><span class="pair-from"></span><span class="pair-to"></span></span><figcaption class="pair-name"><span></span><b></b></figcaption>'
     const from = cell.querySelector('.pair-from'), to = cell.querySelector('.pair-to')
     from.textContent = to.textContent = text
-    // cv25 works on the tailed l and cv21 on the double-storey a, so both sides start from those
+    // the bent l and a are shown beside the tailed l and the double-storey a, their nearest letters
     from.style.fontFeatureSettings = base ? `"${base}"` : 'normal'
     to.style.fontFeatureSettings = base ? `"${base}", "${tag}"` : `"${tag}"`
     cell.querySelector('.pair-name span').textContent = name
@@ -270,12 +278,40 @@ document.querySelectorAll('#tester .td-track').forEach(track => {
   if (axis === 'size' && innerWidth < 640) track.dataset.value = 56
   slider(track, v => { ax[axis] = v; paintTester() }, labels[axis])
 })
-document.querySelectorAll('#tester [data-feat]').forEach(b => b.addEventListener('click', () => {
-  const on = !b.classList.contains('v2-button-active')
+// Every bent and round letter on its own, taken from the list of alternates
+for (const kind of ['Bent', 'Round']) {
+  const row = document.querySelector(`#tester [data-letters="${kind}"]`)
+  // code point order: capitals, lowercase, Cyrillic, each by the alphabet
+  const letters = PAIRS.filter(([, name, tag]) => name.startsWith(kind + ' ') && tag.startsWith('cv')).sort(([a], [b]) => a < b ? -1 : 1)
+  for (const [text, name, tag] of letters) {
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.className = 'v2-button v2-button-inactive'
+    b.dataset.feat = tag
+    b.dataset.text = tag === 'cv36' ? 'bdpq' : text
+    b.textContent = b.dataset.text
+    b.setAttribute('aria-label', name)
+    b.setAttribute('aria-pressed', false)
+    row.append(b)
+  }
+}
+const setFeat = (b, on) => {
   b.classList.toggle('v2-button-active', on)
   b.classList.toggle('v2-button-inactive', !on)
   b.setAttribute('aria-pressed', on)
   on ? feats.add(b.dataset.feat) : feats.delete(b.dataset.feat)
+  // a letter missing from the text joins it at the end and leaves when switched off
+  const { text } = b.dataset, now = tester.textContent
+  if (!text) return
+  if (on && ![...text].some(c => now.includes(c))) { tester.textContent = `${now} ${text}`; b.dataset.added = '1' }
+  else if (!on && b.dataset.added) { if (now.endsWith(` ${text}`)) tester.textContent = now.slice(0, -text.length - 1); delete b.dataset.added }
+}
+const featButtons = [...document.querySelectorAll('#tester [data-feat]')]
+featButtons.forEach(b => b.addEventListener('click', () => {
+  const on = !b.classList.contains('v2-button-active')
+  // one letter takes one form: the bent y switches the round y off
+  if (on && b.dataset.text) featButtons.filter(o => o !== b && o.dataset.text === b.dataset.text && feats.has(o.dataset.feat)).forEach(o => setFeat(o, false))
+  setFeat(b, on)
   paintTester()
 }))
 

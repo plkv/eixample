@@ -2,14 +2,14 @@
 title: Eixample, a free SF Pro alternative with condensed and expanded Inter
 description: Free variable font based on Inter, with condensed, compressed and expanded widths like SF Pro. For websites, apps and print in Latin, Cyrillic and Greek.
 canonical_url: https://eixample.typedump.com/
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 ---
 
 # Eixample
 
-> Eixample adds a width axis to Inter, from UltraCompressed 30 to UltraExpanded 150, with weights 100 to 900, optical sizes and 41 alternates. Free under the SIL Open Font License.
+> Eixample adds a width axis to Inter, from UltraCompressed 30 to UltraExpanded 150, with weights 100 to 900, optical sizes and 49 alternates. Free under the SIL Open Font License.
 
-Eixample is a variable font by Stas Polyakov, based on Inter by Rasmus Andersson. Version 1.071.
+Eixample is a variable font by Stas Polyakov, based on Inter by Rasmus Andersson. Version 1.072.
 
 ## Pages
 
@@ -23,7 +23,7 @@ Eixample is a variable font by Stas Polyakov, based on Inter by Rasmus Andersson
 
 - SF Pro (San Francisco) is the system font of Apple platforms, in 4 widths. Apple licenses it for mock-ups of apps on its own platforms, and the license leaves out websites and embedding. Eixample is under the SIL Open Font License, so websites, Android, Windows and print are fine.
 - Both fonts use widths from 30 to 150. SF Pro Compressed is 47, Condensed is 60 and Expanded is 132, and the same values in Eixample are the closest match. The letters follow Inter, so text comes out a little wider.
-- Inter comes in one width, and Inter Tight only changes the spacing. Eixample keeps the drawing of Inter and adds condensed and expanded widths and 5 sets of alternates.
+- Inter comes in one width, and Inter Tight only changes the spacing. Eixample keeps the drawing of Inter and adds condensed and expanded widths and 6 sets of alternates.
 - SF Pro has italics, a rounded variant and more symbols, and Inter has italics. Eixample has upright styles only.
 
 ## Axes
@@ -35,7 +35,7 @@ Eixample is a variable font by Stas Polyakov, based on Inter by Rasmus Andersson
 ## Alternates
 
 - Alternate R: cv15. The leg starts at the stem.
-- Bends: ss09. Curved ends on f, g, j, l, r, t, y, J, Q, Cyrillic б and the figure 1, and on the double-storey a (cv11).
+- Bends: ss09. Bent ends on f, g, j, l, r, t, y, J, Q, Cyrillic б and the figure 1, and on the double-storey a (cv11).
 - Single letters: cv16 is a double-storey g, cv17 a redrawn tail on Q, cv18 to cv25 are Bends for one letter at a time.
 - Arches: ss11. Round n, m, r, u, п, w and ŋ and a round tail on y and у. By letter: cv26 n and m, cv28 r, cv06 u, cv29 п, cv30 w, cv31 y and g.
 - Bowls: ss12. Everything in ss11, and a, b, d, p, q and g without the spur at the stem.
@@ -44,12 +44,12 @@ Eixample is a variable font by Stas Polyakov, based on Inter by Rasmus Andersson
 
 ## Coverage
 
-Latin, Cyrillic and Greek, 3258 glyphs.
+Latin, Cyrillic and Greek, 3274 glyphs.
 
 ## Files
 
-- Eixample-1.071.zip: the variable TTF and 6 WOFF2 files for websites. Full, Latin Extended, Latin and Cyrillic, Latin and Greek, Latin, and Latin at width 100 only. Every file has the alternate R, Bends, Arches and Bowls.
-- Eixample-Static-1.071.zip: 162 static TTF files for apps that cannot read variable fonts. The family name is Eixample Static.
+- Eixample-1.072.zip: the variable TTF and 6 WOFF2 files for websites. Full, Latin Extended, Latin and Cyrillic, Latin and Greek, Latin, and Latin at width 100 only. Every file has the alternate R, Bends, Arches and Bowls.
+- Eixample-Static-1.072.zip: 162 static TTF files for apps that cannot read variable fonts. The family name is Eixample Static.
 
 ## License
 
@@ -84,7 +84,7 @@ The scale is the same, from 30 to 150. SF Pro Compressed is 47, Condensed is 60 
 
 ### How is Eixample different from Inter?
 
-Inter comes in one width, and Inter Tight only changes the spacing. Eixample keeps the drawing and adds a width axis from 30 to 150, so you get a condensed, a compressed and an expanded Inter in one file. It also adds 5 sets of alternates: the alternate R, Bends, Arches, Bowls and Cuts.
+Inter comes in one width, and Inter Tight only changes the spacing. Eixample keeps the drawing and adds a width axis from 30 to 150, so you get a condensed, a compressed and an expanded Inter in one file. It also adds 6 sets of alternates: the alternate R, Bends, Arches, Bowls, Round capitals and Cuts.
 
 ### Which widths does Eixample have?
 
@@ -92,11 +92,11 @@ Any width from 30 to 150. The named styles are UltraCompressed 30, Compressed 62
 
 ### Which languages does Eixample support?
 
-Latin, Cyrillic and Greek, 3258 glyphs in total, with figures, fractions, arrows and the punctuation of each script.
+Latin, Cyrillic and Greek, 3274 glyphs in total, with figures, fractions, arrows and the punctuation of each script.
 
 ### How do I turn on Bends, Arches, Bowls or the alternate R?
 
-Bends is stylistic set ss09, Arches is ss11, Bowls is ss12, and the alternate R is character variant cv15. Bowls already includes Arches. In CSS write font-feature-settings: "ss09" or "cv15". Design apps show them in their OpenType panel.
+Bends is stylistic set ss09, Arches is ss11, Bowls is ss12, and the alternate R is character variant cv15. Bowls already includes Arches. Round capitals are ss13 and work with either. In CSS write font-feature-settings: "ss09" or "cv15". Design apps show them in their OpenType panel.
 
 ### Who made Eixample?
 

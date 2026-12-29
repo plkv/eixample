@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Eixample";
-  src: url("fonts/Eixample.woff2?v=4fb5457d") format("woff2");
+  src: url("fonts/Eixample.woff2?v=1fc07c46") format("woff2");
   font-weight: 100 900;
   font-stretch: 30% 150%;
   font-display: block;
@@ -587,6 +587,8 @@ html { scroll-padding-top: 88px; }
 .spec-wrap { padding: 0 16px; }
 .spec-card { overflow: hidden; }
 .spec-bar { padding: 12px 16px; border-bottom: 1px solid var(--gray-brd-prim); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.spec-letters-name { flex: 0 0 64px; font-size: var(--ui); line-height: var(--ui-line); font-weight: 500; color: var(--gray-cont-tert); }
+@media (max-width: 639px) { .spec-letters-name { flex-basis: 100%; } }
 .tester-text { padding: 24px 16px 32px; color: var(--gray-cont-prim); outline: none; overflow-wrap: anywhere; line-height: 1.05; }
 
 .font-detail-footer { width: 100%; max-width: none; padding: 16px max(16px, calc(50% - 220px)); background: var(--g-bg); }

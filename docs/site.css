@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Eixample";
-  src: url("fonts/Eixample.woff2?v=1fc07c46") format("woff2");
+  src: url("fonts/Eixample.woff2?v=e4b78009") format("woff2");
   font-weight: 100 900;
   font-stretch: 30% 150%;
   font-display: block;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Eixample Cuts";
-  src: url("fonts/InterFlex-Cuts.woff2?v=771d3459") format("woff2");
+  src: url("fonts/InterFlex-Cuts.woff2?v=9173a802") format("woff2");
   font-weight: 100 900;
   font-stretch: 30% 150%;
   font-display: block;
@@ -484,7 +484,7 @@ html { scroll-padding-top: 88px; }
 .o-badge, .a-leg { font-feature-settings: "cv15"; }
 .o-receipt, .a-bends { font-feature-settings: "ss09"; }
 .a-arches { font-feature-settings: "ss11"; }
-.a-double { font-feature-settings: "cv11"; }
+.a-single { font-feature-settings: "cv11"; }
 .a-cuts .t { font-family: "Eixample Cuts", "Eixample", sans-serif; font-feature-settings: "ss10"; }
 
 /* Alternates: one grid for every set. Each cell holds the default glyph,

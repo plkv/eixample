@@ -51,7 +51,7 @@ const PAIRS = [
   ['r', 'Bent r', 'cv19', null, NEW],
   ['y', 'Bent y', 'cv20', null, NEW],
   ['g', 'Bent g', 'cv37', null, NEW],
-  ['a', 'Bent a', 'cv21', 'cv11', NEW],
+  ['a', 'Bent a', 'cv21', null, NEW],
   ['f', 'Bent f', 'cv22', null, NEW],
   ['j', 'Bent j', 'cv23', null, NEW],
   ['J', 'Bent J', 'cv24', null, NEW],
@@ -82,7 +82,7 @@ const PAIRS = [
   ['I', 'I with serif', 'cv08'],
   ['3', 'Flat-top three', 'cv09'],
   ['G', 'G with spur', 'cv10'],
-  ['a', 'Double-storey a', 'cv11'],
+  ['a', 'Single-storey a', 'cv11'],
   ['f', 'Compact f', 'cv12'],
   ['t', 'Compact t', 'cv13'],
   ['ẞ', 'Capital sharp S', 'cv14'],
@@ -102,7 +102,7 @@ function fillPairs(el, list) {
     cell.innerHTML = '<span class="pair-glyphs"><span class="pair-from"></span><span class="pair-to"></span></span><figcaption class="pair-name"><span></span><b></b></figcaption>'
     const from = cell.querySelector('.pair-from'), to = cell.querySelector('.pair-to')
     from.textContent = to.textContent = text
-    // the bent l and a are shown beside the tailed l and the double-storey a, their nearest letters
+    // the bent l is shown beside the tailed l, its nearest letter
     from.style.fontFeatureSettings = base ? `"${base}"` : 'normal'
     to.style.fontFeatureSettings = base ? `"${base}", "${tag}"` : `"${tag}"`
     cell.querySelector('.pair-name span').textContent = name

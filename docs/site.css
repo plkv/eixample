@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Eixample";
-  src: url("fonts/Eixample.woff2?v=e4b78009") format("woff2");
+  src: url("fonts/Eixample.woff2?v=344394f7") format("woff2");
   font-weight: 100 900;
   font-stretch: 30% 150%;
   font-display: block;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Eixample Cuts";
-  src: url("fonts/InterFlex-Cuts.woff2?v=9173a802") format("woff2");
+  src: url("fonts/InterFlex-Cuts.woff2?v=abfc317f") format("woff2");
   font-weight: 100 900;
   font-stretch: 30% 150%;
   font-display: block;
@@ -129,6 +129,8 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-anchor: none; background: var(--bg); }
 body {
+  /* letter-spacing switches contextual forms off, and the colon in 14:05 drops; only an explicit calt brings it back */
+  font-feature-settings: "calt";
   margin: 0;
   background: var(--bg);
   color: var(--fg);
@@ -326,8 +328,8 @@ html { scroll-padding-top: 88px; }
 .g-wide { --g-bg: #40a0ff; --g-ink: #0a0a0a; }
 .g-r { --g-bg: #ffade8; --g-ink: #0a0a0a; }
 .g-bends { --g-bg: var(--signal); --g-ink: var(--signal-ink); }
-.g-arches { --g-bg: #b7e4ff; --g-ink: #0a0a0a; }
-.g-bowls { --g-bg: #35208f; --g-ink: #f3efff; }
+.g-caps { --g-bg: #b7e4ff; --g-ink: #0a0a0a; }
+.g-round { --g-bg: #35208f; --g-ink: #f3efff; }
 .g-ask, .font-detail-footer { --g-bg: #f2f3e8; --g-ink: #0a0a0a; }
 .g-cuts { --g-bg: #0b6e49; --g-ink: #f2f3e8; }
 /* on a coloured ground captions take the solid ink; lines are a solid blend of ink and ground, quiet but never muddy */
@@ -351,10 +353,11 @@ html { scroll-padding-top: 88px; }
 .ex-c62 { font-variation-settings: "wdth" 62.5; font-weight: 400; }
 .ex-c75 { font-variation-settings: "wdth" 75; font-weight: 500; }
 .ex-c125 { font-variation-settings: "wdth" 125; font-weight: 700; }
-/* each alternate group alone: Bends is ss09 only, without the alternate R */
+/* each alternate group alone: Bends is ss09 only */
 .ex.ex-bends { font-feature-settings: "ss09"; color: var(--signal); }
-.ex-arches { font-feature-settings: "ss11"; }
-.ex-bowls { font-feature-settings: "ss12"; }
+.ex-caps { font-feature-settings: "ss13"; }
+.ex-round { font-feature-settings: "ss12"; }
+.ex-straight { font-feature-settings: "cv40"; }
 .ex-k700 { font-weight: 700; }
 .ex-mid { font-size: 48px; line-height: 1.1; letter-spacing: -0.015em; }
 .ex-text { font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; }
@@ -370,10 +373,11 @@ html { scroll-padding-top: 88px; }
 .ex-w125 { font-variation-settings: "wdth" 125; }
 .ex-word { font-weight: 700; font-variation-settings: "wdth" 75; }
 .ex-w30 { font-variation-settings: "wdth" 30; }
+/* the narrowest width is drawn as tight as SF since 1.074: the tracking of the other samples would make its letters touch */
+.ex-w30[data-fit], .ex-board[data-fit] { letter-spacing: 0; }
 .ex-w62 { font-variation-settings: "wdth" 62.5; }
 .ex-w100 { font-variation-settings: "wdth" 100; }
 .ex-w150 { font-variation-settings: "wdth" 150; }
-.ex-r { font-feature-settings: "cv15"; }
 /* Cuts live in a separate ss10 build until they join the main file */
 .ex-cut { font-family: "Eixample Cuts", "Eixample", sans-serif; }
 .ex-cut { font-feature-settings: "ss10"; }
@@ -433,7 +437,8 @@ html { scroll-padding-top: 88px; }
 .grille circle { fill: var(--bg); } /* speaker holes show the page through */
 .on-scr-line-thin { fill: none; stroke: var(--scr-ink); stroke-width: 1; opacity: 0.6; }
 .ring-track-1 { fill: none; stroke: var(--scr-track); stroke-width: 5; stroke-linecap: round; }
-.clock { font-size: 421px; letter-spacing: -0.025em; font-variation-settings: "wdth" 30; }
+/* 0.003em brings the gaps between digits to those of SF at this width and weight (33 thousandths of the digit height; the narrow digits of 1.074 stand closer than before, so -0.013em is gone); letter-spacing drops the raised colon unless calt is asked for */
+.clock { font-size: 421px; letter-spacing: 0.003em; font-feature-settings: "calt"; font-variation-settings: "wdth" 30; }
 .rule { stroke: var(--object-ink); stroke-width: 2; }
 .rule-thin { stroke: var(--object-ink); stroke-width: 1; }
 .ridge { stroke: var(--bg); stroke-width: 1.5; } /* the crimp shows the page through, like the speaker holes */
@@ -477,22 +482,20 @@ html { scroll-padding-top: 88px; }
 .s-170 { font-size: 170px; }
 .tnum { font-variant-numeric: tabular-nums; }
 /* every object and every book wears its own alternates, so the rows show the sets at work */
-.o-phone { font-feature-settings: "ss11", "ss01"; }
 .o-watch { font-feature-settings: "ss01"; }
 .o-shirt { font-feature-settings: "ss12", "cv01"; }
 .o-tube, .a-bowls { font-feature-settings: "ss12"; }
-.o-badge, .a-leg { font-feature-settings: "cv15"; }
 .o-receipt, .a-bends { font-feature-settings: "ss09"; }
-.a-arches { font-feature-settings: "ss11"; }
+.a-arches { font-feature-settings: "cv06", "cv26", "cv28", "cv30", "cv31"; }
 .a-single { font-feature-settings: "cv11"; }
 .a-cuts .t { font-family: "Eixample Cuts", "Eixample", sans-serif; font-feature-settings: "ss10"; }
 
 /* Alternates: one grid for every set. Each cell holds the default glyph,
-   dimmed, beside the alternate, on one baseline at one size; the name and the
-   tag sit under them on one line. */
+   dimmed, beside its alternates, at one size and at one height in every cell; under them each
+   form has a line with its name and tag. */
 .pairs {
   display: grid;
-  /* 5 columns divide the 35 alternates into 7 full rows; a phone takes 2 */
+  /* 5 columns divide the 35 cards into 7 full rows; a phone takes 2 */
   grid-template-columns: repeat(5, minmax(0, 1fr));
   /* one outer frame with TypeDump's radius; inside, lines only between cells */
   box-shadow: 0 0 0 1px var(--gray-brd-prim);
@@ -504,22 +507,19 @@ html { scroll-padding-top: 88px; }
 }
 .pair {
   margin: 0;
-  height: 180px;
-  border-right: 1px solid var(--gray-brd-prim);
-  border-bottom: 1px solid var(--gray-brd-prim);
+  min-height: 180px;
+  /* lines to the right and below; the frame clips those at its edge */
+  box-shadow: 1px 1px 0 var(--gray-brd-prim);
   padding: 12px 16px;
   display: grid;
   grid-template: 1fr auto / minmax(0, 1fr);
 }
-.pair-glyphs { display: flex; justify-content: center; align-items: baseline; align-self: center; gap: 0.25em; font-size: 52px; line-height: 1; white-space: nowrap; font-variation-settings: "wdth" 100; }
-.pair:nth-child(5n) { border-right: 0; }
-.pair:nth-last-child(-n+5) { border-bottom: 0; }
+.pair-glyphs { display: flex; justify-content: center; align-items: baseline; align-self: start; margin: 36px 0 12px; gap: 0 0.25em; flex-wrap: wrap; font-size: 52px; line-height: 1; white-space: nowrap; font-variation-settings: "wdth" 100; }
 .pair-from { color: var(--pair-dim); }
 .pair-to { color: var(--pair-ink); }
-.pair-name { display: flex; justify-content: space-between; align-items: flex-end; height: var(--note-line); gap: 8px; font-size: var(--note); line-height: var(--note-line); font-weight: 500; color: var(--pair-label); white-space: nowrap; }
+.pair-name { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; font-size: var(--note); line-height: var(--note-line); font-weight: 500; color: var(--pair-label); white-space: nowrap; }
 .pair-name span { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .pair-name b { flex-shrink: 0; font-weight: 500; }
-/* a long name takes a second line upwards, the glyphs stay where they are */
 /* alternates Inter does not have: a green New mark, the way new screens are marked */
 .pair { position: relative; }
 .pair-new { position: absolute; top: 12px; left: 16px; font-size: var(--note); line-height: var(--note-line); font-style: normal; font-weight: 500; color: var(--new); }
@@ -580,6 +580,8 @@ html { scroll-padding-top: 88px; }
 }
 .td-track:focus-visible { box-shadow: 0 0 0 2px var(--gray-cont-sec); }
 .td-fill { position: absolute; left: 0; top: 0; height: 100%; width: var(--pos); background-color: var(--gray-cont-prim); border-radius: 10px 0 0 10px; pointer-events: none; }
+.td-stop { position: absolute; left: calc(12px + (100% - 24px) * var(--at)); top: 50%; width: 4px; height: 4px; border-radius: 50%; transform: translate(-50%, -50%); background-color: var(--gray-cont-prim); opacity: 0.35; pointer-events: none; }
+.td-stop.is-filled { background-color: var(--gray-surface-prim); }
 .td-thumb { position: absolute; left: var(--pos); top: 50%; width: 24px; height: 20px; transform: translate(-50%, -50%); background-color: var(--gray-cont-prim); border-radius: 10px; pointer-events: none; }
 .td-thumb::after { content: ""; position: absolute; inset: 2px; background-color: var(--gray-surface-prim); border-radius: 8px; }
 
@@ -597,10 +599,6 @@ html { scroll-padding-top: 88px; }
 /* Tablet */
 @media (min-width: 641px) and (max-width: 1000px) {
   .pairs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .pair:nth-child(5n) { border-right: 1px solid var(--gray-brd-prim); }
-  .pair:nth-last-child(-n+5) { border-bottom: 1px solid var(--gray-brd-prim); }
-  .pair:nth-child(3n) { border-right: 0; }
-  .pair:nth-last-child(-n+3) { border-bottom: 0; }
 }
 
 /* Phone */
@@ -612,10 +610,6 @@ html { scroll-padding-top: 88px; }
   .pair-new { left: 12px; }
   .pair-glyphs { font-size: 46px; }
   .pair-name { gap: 4px; }
-  .pair:nth-child(5n) { border-right: 1px solid var(--gray-brd-prim); }
-  .pair:nth-last-child(-n+5) { border-bottom: 1px solid var(--gray-brd-prim); }
-  .pair:nth-child(2n) { border-right: 0; }
-  .pair:nth-last-child(-n+2) { border-bottom: 0; }
   /* pairs per line, each pair filling the line at one scale */
   .objects { flex-wrap: wrap; justify-content: center; row-gap: 32px; --gap: clamp(12px, 2.4vw, 40px); }
   .object { flex: 0 0 calc((100% - var(--gap)) * var(--grow) / var(--row)); }
@@ -742,7 +736,7 @@ html[data-keyboard] :focus-visible { outline: 2px solid var(--gray-cont-sec); ou
 
 @media (hover: hover) and (pointer: fine) {
   /* every alternate group turns off under the pointer, so the plain Inter letters show */
-  .ex.ex-bends:hover, .ex.ex-r:hover, .ex.ex-arches:hover, .ex.ex-bowls:hover, .ex.ex-cut:hover { font-feature-settings: normal; }
+  .ex.ex-bends:hover, .ex.ex-caps:hover, .ex.ex-round:hover, .ex.ex-straight:hover, .ex.ex-cut:hover { font-feature-settings: normal; }
   .o-shirt:hover .shirt-now { opacity: 0; }
   .o-shirt:hover .shirt-then { opacity: 1; }
 }
@@ -754,6 +748,7 @@ html[data-keyboard] :focus-visible { outline: 2px solid var(--gray-cont-sec); ou
 
 /* the tube's small print sits tighter, as on a printed label */
 .o-tube .t { letter-spacing: -0.02em; }
+.o-tube .t-30 { letter-spacing: 0; } /* width 30 is tight as drawn */
 
 /* white print on an object, white in both themes */
 .knock { fill: var(--print-white); }

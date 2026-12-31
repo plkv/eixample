@@ -38,81 +38,71 @@ function segmented(selector, attr, onChange) {
   return mark
 }
 
-// Alternates as pairs: the default glyph beside the alternate. `from` and `to`
-// are the feature settings of each side.
+// Every alternate of the font, one card for a letter with all its forms: the
+// letters, the forms with their tags, options. alt_check.py compares the names
+// and tags with the font. Ours first, then Inter's, punctuation last.
 const NEW = { isNew: true }
-const PAIRS = [
-  // new in Eixample, first and marked New; every set stands right before its own letters
-  ['R', 'Alternate R', 'cv15', null, NEW],
-  ['g', 'Double-storey g', 'cv16', null, NEW],
-  ['gy', 'Bends', 'ss09', null, NEW],
-  ['Q', 'Bent Q', 'cv17', null, NEW],
-  ['t', 'Bent t', 'cv18', null, NEW],
-  ['r', 'Bent r', 'cv19', null, NEW],
-  ['y', 'Bent y', 'cv20', null, NEW],
-  ['g', 'Bent g', 'cv37', null, NEW],
-  ['a', 'Bent a', 'cv21', null, NEW],
-  ['f', 'Bent f', 'cv22', null, NEW],
-  ['j', 'Bent j', 'cv23', null, NEW],
-  ['J', 'Bent J', 'cv24', null, NEW],
-  ['l', 'Bent l', 'cv25', 'cv05', NEW],
-  ['nu', 'Arches', 'ss11', null, NEW],
-  ['nm', 'Round n and m', 'cv26', null, NEW],
-  ['r', 'Round r', 'cv28', null, NEW],
-  ['п', 'Round п', 'cv29', null, NEW],
-  ['w', 'Round w', 'cv30', null, NEW],
-  ['y', 'Round y', 'cv31', null, NEW],
-  ['dg', 'Bowls', 'ss12', null, NEW],
-  ['bp', 'Round b, d, p, q', 'cv36', null, NEW],
-  ['g', 'Round g', 'cv38', null, NEW],
-  ['NA', 'Round capitals', 'ss13', null, NEW],
-  ['N', 'Round N', 'cv32', null, NEW],
-  ['A', 'Round A', 'cv33', null, NEW],
-  ['Y', 'Round Y', 'cv34', null, NEW],
-  ['MW', 'Round M and W', 'cv35', null, NEW],
-  ['AV', 'Cuts', 'ss10', null, { isNew: true, family: '"Eixample Cuts", "Eixample"' }],
+const ALTERNATES = [
+  ['gy', [['Bends', 'ss09']], NEW],
+  ['dg', [['Round', 'ss12']], NEW],
+  ['NA', [['Round capitals', 'ss13']], NEW],
+  ['AV', [['Cuts', 'ss10']], { isNew: true, family: '"Eixample Cuts", "Eixample"' }],
+  ['A', [['Round A', 'cv33']], NEW],
+  ['J', [['Bent J', 'cv24']], NEW],
+  ['MW', [['Round M, W', 'cv35']], NEW],
+  ['N', [['Round N', 'cv32']], NEW],
+  ['Q', [['Bent Q', 'cv17']], NEW],
+  ['R', [['Branched R', 'cv15']], NEW],
+  ['Y', [['Round Y', 'cv34']], NEW],
+  ['a', [['Bent a', 'cv21'], ['Round a', 'cv39'], ['Single-storey a', 'cv11']], NEW],
+  ['bp', [['Round b, d, p, q', 'cv36']], NEW],
+  ['f', [['Bent f', 'cv22'], ['Compact f', 'cv12']], NEW],
+  ['g', [['Bent g', 'cv37'], ['Round g', 'cv38'], ['Double-storey g', 'cv16']], NEW],
+  ['j', [['Bent j', 'cv23']], NEW],
+  ['l', [['Bent l', 'cv25'], ['l with tail', 'cv05']], NEW],
+  ['nп', [['Round n, m, п', 'cv26']], NEW],
+  ['r', [['Bent r', 'cv19'], ['Round r', 'cv28']], NEW],
+  ['t', [['Bent t', 'cv18'], ['Compact t', 'cv13']], NEW],
+  ['u', [['Round u', 'cv06']]],
+  ['w', [['Round w', 'cv30']], NEW],
+  ['y', [['Bent y', 'cv20'], ['Round y', 'cv31'], ['Straight y', 'cv40']], NEW],
+  ['KЖ', [['Branched K, Ж', 'cv41']], NEW],
   // from Inter
-  ['1', 'Alternate one', 'cv01'],
-  ['4', 'Open four', 'cv02'],
-  ['6', 'Open six', 'cv03'],
-  ['9', 'Open nine', 'cv04'],
-  ['l', 'l with tail', 'cv05'],
-  ['u', 'Simplified u', 'cv06'],
-  ['ß', 'Alternate sharp s', 'cv07'],
-  ['I', 'I with serif', 'cv08'],
-  ['3', 'Flat-top three', 'cv09'],
-  ['G', 'G with spur', 'cv10'],
-  ['a', 'Single-storey a', 'cv11'],
-  ['f', 'Compact f', 'cv12'],
-  ['t', 'Compact t', 'cv13'],
-  ['ẞ', 'Capital sharp S', 'cv14'],
-  ['46', 'Open digits', 'ss01'],
-  ['I0', 'Disambiguation', 'ss02'],
-  ['“,', 'Round quotes', 'ss03'],
-  ['Il', 'Plain zero', 'ss04'],
-  ['A', 'Circled', 'ss05'],
-  ['A', 'Squared', 'ss06'],
-  ['!?', 'Square punctuation', 'ss07'],
-  ['“”', 'Square quotes', 'ss08'],
+  ['G', [['G with spur', 'cv10']]],
+  ['I', [['I with serif', 'cv08']]],
+  ['ß', [['Alternate sharp s', 'cv07']]],
+  ['ẞ', [['Capital sharp S', 'cv14']]],
+  ['1', [['Alternate one', 'cv01']]],
+  ['3469', [['Open digits', 'ss01'], ['Flat-top three', 'cv09'], ['Open four', 'cv02'], ['Open six', 'cv03'], ['Open nine', 'cv04']], { shown: 1 }],
+  ['I0', [['Disambiguation', 'ss02'], ['Disambiguation, plain zero', 'ss04']]],
+  ['A', [['Circled', 'ss05']]],
+  ['A', [['Squared', 'ss06']]],
+  ['“,', [['Round quotes and commas', 'ss03']]],
+  ['“”', [['Square quotes', 'ss08']]],
+  ['!?', [['Square punctuation', 'ss07']]],
 ]
 function fillPairs(el, list) {
-  for (const [text, name, tag, base, opt = {}] of list) {
+  for (const [text, forms, opt = {}] of list) {
     const cell = document.createElement('figure')
     cell.className = opt.isNew ? 'pair is-new' : 'pair'
-    cell.innerHTML = '<span class="pair-glyphs"><span class="pair-from"></span><span class="pair-to"></span></span><figcaption class="pair-name"><span></span><b></b></figcaption>'
-    const from = cell.querySelector('.pair-from'), to = cell.querySelector('.pair-to')
-    from.textContent = to.textContent = text
-    // the bent l is shown beside the tailed l, its nearest letter
-    from.style.fontFeatureSettings = base ? `"${base}"` : 'normal'
-    to.style.fontFeatureSettings = base ? `"${base}", "${tag}"` : `"${tag}"`
-    cell.querySelector('.pair-name span').textContent = name
-    cell.querySelector('.pair-name b').textContent = tag
-    if (opt.family) from.style.fontFamily = to.style.fontFamily = opt.family
+    cell.innerHTML = '<span class="pair-glyphs"><span class="pair-from"></span></span><figcaption></figcaption>'
+    const glyphs = cell.querySelector('.pair-glyphs'), caption = cell.querySelector('figcaption')
+    if (opt.family) glyphs.style.fontFamily = opt.family
+    glyphs.firstChild.textContent = text
+    forms.forEach(([name, tag], i) => {
+      caption.insertAdjacentHTML('beforeend', `<div class="pair-name"><span>${name}</span><b>${tag}</b></div>`)
+      if (i >= (opt.shown ?? forms.length)) return
+      const to = document.createElement('span')
+      to.className = 'pair-to'
+      to.textContent = text
+      to.style.fontFeatureSettings = `"${tag}"`
+      glyphs.append(to)
+    })
     if (opt.isNew) cell.insertAdjacentHTML('afterbegin', '<i class="pair-new">New</i>')
     el.append(cell)
   }
 }
-fillPairs(document.getElementById('pairs'), PAIRS)
+fillPairs(document.getElementById('pairs'), ALTERNATES)
 
 // Character set: TypeDump's glyph map. The glyph under the pointer shows large
 // on the left. Below 900px it grows in its place on a click, a second one closes it.
@@ -184,17 +174,29 @@ pick([...glyphGroups.querySelectorAll('button')].find(b => b.textContent === 'g'
 const glyphSection = document.getElementById('glyphs')
 segmented('#glyphs', 'data-glyph-w', v => glyphSection.style.setProperty('--gw', v))
 
-// TypeDump's slider: drag, arrow keys, Home and End, double-click to reset.
+// TypeDump's slider: drag, arrow keys, Home and End, double tap to reset.
+// Dots mark the values of the font's named styles, and dragging sticks to them.
 // Each track reports its value to onSet; the label next to it shows fmt(value).
 function slider(track, onSet, fmt = v => v) {
   const min = Number(track.dataset.min), max = Number(track.dataset.max), step = Number(track.dataset.step)
   const start = Number(track.dataset.value)
+  const reset = Number(track.dataset.default ?? start)
+  const stops = (track.dataset.stops ?? '').split(' ').filter(Boolean).map(Number)
+  const share = v => (v - min) / (max - min)
+  const dots = stops.map(v => {
+    const dot = document.createElement('i')
+    dot.className = 'td-stop'
+    dot.style.setProperty('--at', share(v))
+    track.querySelector('.td-thumb').before(dot)
+    return dot
+  })
   const out = track.parentNode.querySelector('[data-out]')
   let value = start
   const set = v => {
     value = Math.max(min, Math.min(max, Math.round(v / step) * step))
     value = Number(value.toFixed(3))
-    track.style.setProperty('--pct', (value - min) / (max - min))
+    track.style.setProperty('--pct', share(value))
+    dots.forEach((dot, i) => dot.classList.toggle('is-filled', stops[i] <= value))
     track.setAttribute('aria-valuenow', value)
     out.textContent = fmt(value)
     onSet(value)
@@ -203,14 +205,22 @@ function slider(track, onSet, fmt = v => v) {
   track.setAttribute('aria-valuemax', max)
   const fromPointer = x => {
     const r = track.getBoundingClientRect()
-    return min + Math.max(0, Math.min(1, (x - r.left - 12) / (r.width - 24))) * (max - min)
+    const perPx = (max - min) / (r.width - 24)
+    const v = min + Math.max(0, Math.min(r.width - 24, x - r.left - 12)) * perPx
+    const near = stops.reduce((a, s) => Math.abs(s - v) < Math.abs(a - v) ? s : a, Infinity)
+    return Math.abs(near - v) <= 5 * perPx ? near : v
   }
-  let dragging = false, before
-  track.addEventListener('pointerdown', e => { track.setPointerCapture(e.pointerId); dragging = true; before = value; set(fromPointer(e.clientX)) })
+  let dragging = false, before, last
+  track.addEventListener('pointerdown', e => {
+    // counted by hand: iOS sends no dblclick here
+    const again = last && e.timeStamp - last.timeStamp < 350 && Math.abs(e.clientX - last.clientX) < 24
+    last = again ? undefined : e
+    if (again) { dragging = false; set(reset); return }
+    track.setPointerCapture(e.pointerId); dragging = true; before = value; set(fromPointer(e.clientX))
+  })
   track.addEventListener('pointermove', e => { if (dragging) set(fromPointer(e.clientX)) })
   track.addEventListener('pointerup', () => { dragging = false })
   track.addEventListener('pointercancel', () => { dragging = false; set(before) })
-  track.addEventListener('dblclick', () => set(start))
   track.addEventListener('keydown', e => {
     const d = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step }[e.key]
     if (e.key === 'Home') { e.preventDefault(); set(min) }
@@ -281,14 +291,13 @@ document.querySelectorAll('#tester .td-track').forEach(track => {
 // Every bent and round letter on its own, taken from the list of alternates
 for (const kind of ['Bent', 'Round']) {
   const row = document.querySelector(`#tester [data-letters="${kind}"]`)
-  // code point order: capitals, lowercase, Cyrillic, each by the alphabet
-  const letters = PAIRS.filter(([, name, tag]) => name.startsWith(kind + ' ') && tag.startsWith('cv')).sort(([a], [b]) => a < b ? -1 : 1)
-  for (const [text, name, tag] of letters) {
+  const forms = ALTERNATES.flatMap(([, forms]) => forms).filter(([name, tag]) => name.startsWith(kind + ' ') && tag.startsWith('cv'))
+  for (const [name, tag] of forms) {
     const b = document.createElement('button')
     b.type = 'button'
     b.className = 'v2-button v2-button-inactive'
     b.dataset.feat = tag
-    b.dataset.text = tag === 'cv36' ? 'bdpq' : text
+    b.dataset.text = name.slice(kind.length + 1).replaceAll(', ', '')
     b.textContent = b.dataset.text
     b.setAttribute('aria-label', name)
     b.setAttribute('aria-pressed', false)

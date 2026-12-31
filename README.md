@@ -4,7 +4,7 @@
 
 Eixample is a free variable typeface based on [Inter](https://rsms.me/inter/). It adds a width axis from 30 to 150, so one file covers condensed, compressed, normal and expanded type. That makes it a free alternative to SF Pro, Apple's San Francisco, for websites, Android, Windows and print.
 
-**[Download Eixample 1.074](https://github.com/plkv/eixample/releases/download/v1.074/Eixample-1.074.zip)** or [try it on the specimen page](https://eixample.typedump.com/)
+**[Download Eixample 1.075](https://github.com/plkv/eixample/releases/download/v1.075/Eixample-1.075.zip)** or [try it on the specimen page](https://eixample.typedump.com/)
 
 ## Widths
 
@@ -49,14 +49,14 @@ To replace SF Pro Condensed, Compressed or Expanded, use the same width value in
 
 | File | For | Size |
 | --- | --- | --- |
-| [`fonts/Eixample.ttf`](fonts/Eixample.ttf) | Your computer, every style in one file | 8.6 MB |
+| [`fonts/Eixample.ttf`](fonts/Eixample.ttf) | Your computer, every style in one file | 8.8 MB |
 | [`fonts/web/Eixample-Full.woff2`](fonts/web/Eixample-Full.woff2) | Websites. Every width, weight and language | 3.8 MB |
 | [`fonts/web/Eixample-Latin-Extended.woff2`](fonts/web/Eixample-Latin-Extended.woff2) | Websites. Polish, Czech, Turkish, Vietnamese | 2.4 MB |
 | [`fonts/web/Eixample-Latin-Cyrillic.woff2`](fonts/web/Eixample-Latin-Cyrillic.woff2) | Websites. Russian, Ukrainian, Bulgarian, Serbian | 1.5 MB |
-| [`fonts/web/Eixample-Latin-Greek.woff2`](fonts/web/Eixample-Latin-Greek.woff2) | Websites. Modern Greek | 1.4 MB |
+| [`fonts/web/Eixample-Latin-Greek.woff2`](fonts/web/Eixample-Latin-Greek.woff2) | Websites. Modern Greek | 1.5 MB |
 | [`fonts/web/Eixample-Latin.woff2`](fonts/web/Eixample-Latin.woff2) | Websites. English, Spanish, French, German | 1.2 MB |
 | [`fonts/web/Eixample-Latin-Normal.woff2`](fonts/web/Eixample-Latin-Normal.woff2) | Websites. Latin, every weight at width 100 | 0.2 MB |
-| [`Eixample-Static-1.074.zip`](https://github.com/plkv/eixample/releases/download/v1.074/Eixample-Static-1.074.zip) | Apps that cannot read variable fonts, 162 styles | 62.0 MB |
+| [`Eixample-Static-1.075.zip`](https://github.com/plkv/eixample/releases/download/v1.075/Eixample-Static-1.075.zip) | Apps that cannot read variable fonts, 162 styles | 62.1 MB |
 
 Each web file has its own Latin and punctuation, so a site needs only one.
 
